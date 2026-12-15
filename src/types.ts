@@ -1,0 +1,13 @@
+export type Priority = 'hot' | 'soon' | 'later'
+export type Platform = 'ru' | 'world' | 'any'
+export type Doll = {
+  id: string; name: string; brand: string; year: number; era: string; series: string
+  character: string; image: string; condition?: string
+}
+export type WishlistItem = Doll & {
+  priority: Priority; targetPrice: string; platform: Platform; note: string; purchased: boolean; createdAt: number
+}
+export type CityRequest = {
+  id: string; title: string; description: string; city: string; budget: string
+  author: string; date: string; status: 'open' | 'closed'
+}
