@@ -165,3 +165,63 @@ html{scroll-behavior:smooth}
 .close-modal{width:34px!important;height:34px!important;border:0!important;border-radius:50%!important;background:#f3e8e1!important;color:#96645d!important;display:grid;place-items:center;transition:background .2s,transform .2s}
 .close-modal:hover{background:#ead6cf!important;transform:rotate(90deg)}
 .close-modal svg{width:17px;height:17px}
+
+
+/* Consistent soft, rounded controls throughout the wishlist */
+.wish-card,
+.wish-photo,
+.wish-content,
+.wish-actions,
+.wish-actions select,
+.wish-actions .bought-btn,
+.wish-photo .priority,
+.wish-photo .delete-btn,
+.bought-list,
+.bought-row,
+.bought-row img,
+.bought-row .bought-tag,
+.bought-row .icon-btn,
+.toolbar .searchbox,
+.toolbar .filter-wrap,
+.toolbar .filter-wrap select {
+  border-radius: 22px;
+}
+.wish-photo{border-radius:23px 23px 0 0;overflow:hidden}
+.wish-photo .priority{
+  border-radius:999px!important;
+  padding:7px 13px;
+  box-shadow:0 2px 8px rgba(72,42,34,.08);
+}
+.wish-actions select{
+  appearance:none;
+  -webkit-appearance:none;
+  border:1px solid #e7e0d6;
+  border-radius:999px!important;
+  padding:9px 34px 9px 14px;
+  background-color:#faf7f1;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%238b796d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;
+  background-position:right 13px center;
+  cursor:pointer;
+}
+.wish-actions .bought-btn{
+  border:1px solid #d8e0cf;
+  border-radius:999px!important;
+  padding:0 15px;
+  min-height:37px;
+  justify-content:center;
+}
+.wish-photo .delete-btn{
+  border-radius:50%!important;
+}
+.bought-list{overflow:hidden}
+.bought-row{border-radius:0}
+.bought-row img{border-radius:12px}
+.bought-row .bought-tag{
+  border-radius:999px;
+  background:#f1f4eb;
+  padding:7px 11px;
+}
+.bought-row .icon-btn{border-radius:999px;padding:8px 13px}
+.toolbar .searchbox,.toolbar .filter-wrap{border-radius:999px}
+.toolbar .filter-wrap select{border-radius:999px;appearance:none}
