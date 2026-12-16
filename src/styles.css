@@ -136,3 +136,20 @@ html{scroll-behavior:smooth}
  .topbar>.header-right>.header-icon{display:grid!important;visibility:visible!important;opacity:1!important;width:34px!important;height:34px!important;flex:0 0 34px!important;}
 }
 .toast{right:24px!important;left:auto!important;bottom:24px!important;top:auto!important;max-width:min(420px,calc(100vw - 32px));white-space:normal!important;line-height:1.45!important;z-index:100!important;}
+
+
+/* Final header positioning: logo is centered against the whole viewport */
+.topbar{position:sticky!important;display:flex!important;justify-content:space-between!important;align-items:center!important;}
+.topbar>.header-nav-left{order:1!important;flex:1 1 0!important;justify-content:flex-start!important;}
+.topbar>.brand.brand-centered{position:absolute!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important;margin:0!important;z-index:2!important;white-space:nowrap!important;}
+.topbar>.header-right{order:3!important;flex:1 1 0!important;justify-content:flex-end!important;margin:0!important;min-width:0!important;}
+.topbar>.header-right .header-icon{flex:0 0 34px!important;}
+
+/* Toast belongs in the bottom-right corner, not centered */
+.toast{position:fixed!important;left:auto!important;right:12px!important;bottom:12px!important;top:auto!important;transform:none!important;margin:0!important;width:max-content!important;max-width:min(390px,calc(100vw - 24px))!important;white-space:normal!important;z-index:9999!important;box-sizing:border-box!important;}
+@media(max-width:650px){
+ .topbar>.header-nav-left{flex:0 1 auto!important;}
+ .topbar>.header-right{flex:0 1 auto!important;}
+ .topbar>.brand.brand-centered{max-width:42vw!important;overflow:hidden!important;}
+ .toast{right:10px!important;bottom:10px!important;}
+}
