@@ -153,3 +153,15 @@ html{scroll-behavior:smooth}
  .topbar>.brand.brand-centered{max-width:42vw!important;overflow:hidden!important;}
  .toast{right:10px!important;bottom:10px!important;}
 }
+
+
+/* Wishlist polish: soft shapes, no boxed close control */
+.wishlist-count-label{letter-spacing:.02em;font-size:11px;color:#8c756c;padding-bottom:12px;margin-bottom:18px}
+.wishlist-count-label .muted{font:11px 'DM Sans',sans-serif;color:#9b8d82}
+.wish-card{border-radius:24px!important;overflow:hidden!important;border:1px solid #eee3da!important;box-shadow:0 7px 22px rgba(90,58,45,.045)}
+.wish-photo{border-radius:23px 23px 0 0;overflow:hidden}
+.wish-image-placeholder{height:100%;width:100%;display:grid;place-items:center;background:linear-gradient(145deg,#f6e8e2,#ececdf);color:#bd8178}
+.wish-content{padding:16px}
+.close-modal{width:34px!important;height:34px!important;border:0!important;border-radius:50%!important;background:#f3e8e1!important;color:#96645d!important;display:grid;place-items:center;transition:background .2s,transform .2s}
+.close-modal:hover{background:#ead6cf!important;transform:rotate(90deg)}
+.close-modal svg{width:17px;height:17px}
