@@ -3,7 +3,7 @@ import { Search, Heart, Package, Globe2, MapPin, Plus, X, Check, SlidersHorizont
 import { dolls, demoRequests, helpers, intlHelpers } from './data'
 import type { Doll, WishlistItem, Priority, Platform, CityRequest } from './types'
 
-type Tab = 'tracker' | 'catalog' | 'city' | 'world'
+type Tab = 'home' | 'tracker' | 'catalog' | 'city' | 'world'
 const priorityLabels: Record<Priority,string> = {hot:'Горящий поиск',soon:'В перспективе',later:'На будущее'}
 const platformLabels: Record<Platform,string> = {ru:'Россия',world:'Зарубеж',any:'Везде'}
 const initial: WishlistItem[] = [
@@ -15,7 +15,7 @@ function loadWishlist(): WishlistItem[] {
  try { const raw=localStorage.getItem('km-wishlist'); return raw ? JSON.parse(raw) as WishlistItem[] : initial } catch { return initial }
 }
 function App() {
- const [tab,setTab]=useState<Tab>('tracker')
+ const [tab,setTab]=useState<Tab>('home')
  const [wishlist,setWishlist]=useState<WishlistItem[]>(loadWishlist)
  const [query,setQuery]=useState('')
  const [brand,setBrand]=useState('Все бренды')
@@ -35,10 +35,49 @@ function App() {
  const nav=[{id:'tracker' as Tab,label:'Мой трекер',icon:Heart},{id:'catalog' as Tab,label:'Каталог',icon:Package},{id:'city' as Tab,label:'Выкуп в городах',icon:MapPin},{id:'world' as Tab,label:'Зарубежный выкуп',icon:Globe2}]
  const changeTab=(t:Tab)=>{setTab(t);setQuery('');setMobileMenu(false)}
  return <div className="app-shell">
-  <header className="topbar"><nav className="header-nav-left"><button className={tab==='catalog'?'header-text-link active':'header-text-link'} onClick={()=>changeTab('catalog')}>Каталог</button><button className="header-text-link" onClick={()=>setToast('Telegram-бот скоро будет подключён')}>Бот</button><button className="header-text-link" onClick={()=>setToast('Раздел «О проекте» скоро появится')}>О проекте</button><button className="header-text-link" onClick={()=>setToast('Контакты: напиши нам в Telegram')}>Контакты</button></nav><button className="brand brand-centered" onClick={()=>changeTab('tracker')}><b>Кукольный маньяк</b><small>АРХИВ КОЛЛЕКЦИОНЕРА</small></button><div className="header-right"><button className="header-icon" aria-label="Поиск" onClick={()=>{changeTab('catalog');setToast('Введи название куклы в строку поиска')}}><Search size={19}/></button><button className="header-icon" aria-label="Профиль" onClick={()=>setToast('Личный кабинет появится в следующей версии')}><UserRound size={19}/></button><button className="header-icon telegram-icon" aria-label="Telegram-бот" onClick={()=>setToast('Подключение Telegram-бота появится в следующей версии')}><Send size={18}/></button><button className="mobile-toggle" onClick={()=>setMobileMenu(!mobileMenu)}><Menu/></button></div></header>
+  <header className="topbar"><nav className="header-nav-left"><button className={tab==='catalog'?'header-text-link active':'header-text-link'} onClick={()=>changeTab('catalog')}>Каталог</button><button className="header-text-link" onClick={()=>setToast('Telegram-бот скоро будет подключён')}>Бот</button><button className="header-text-link" onClick={()=>setToast('Раздел «О проекте» скоро появится')}>О проекте</button><button className="header-text-link" onClick={()=>setToast('Контакты: напиши нам в Telegram')}>Контакты</button></nav><button className="brand brand-centered" onClick={()=>changeTab('home')}><b>Кукольный маньяк</b><small>АРХИВ КОЛЛЕКЦИОНЕРА</small></button><div className="header-right"><button className="header-icon" aria-label="Поиск" onClick={()=>{changeTab('catalog');setToast('Введи название куклы в строку поиска')}}><Search size={19}/></button><button className="header-icon" aria-label="Профиль" onClick={()=>setToast('Личный кабинет появится в следующей версии')}><UserRound size={19}/></button><button className="header-icon telegram-icon" aria-label="Telegram-бот" onClick={()=>setToast('Подключение Telegram-бота появится в следующей версии')}><Send size={18}/></button><button className="mobile-toggle" onClick={()=>setMobileMenu(!mobileMenu)}><Menu/></button></div></header>
   {mobileMenu&&<div className="mobile-nav">{nav.map(n=><button key={n.id} onClick={()=>changeTab(n.id)}><n.icon size={17}/>{n.label}</button>)}</div>}
   <main className="main">
    <div className="eyebrow"><span className="eyebrow-dot"/> ПРОСТРАНСТВО КОЛЛЕКЦИОНЕРА <span className="eyebrow-line"/></div>
+   {tab==='home'&&<div className="home-page">
+    <section className="home-hero">
+     <div className="home-hero-copy">
+      <p className="kicker">ПРОСТРАНСТВО ДЛЯ ТВОЕГО ХОББИ</p>
+      <h1>Собирай коллекцию <em>мечты</em></h1>
+      <p className="home-lead">Место, где любимые куклы находят дорогу к своим коллекционерам. Сохраняй хотелки, изучай архив и находи помощь в поиске.</p>
+      <div className="home-actions"><button className="primary-btn" onClick={()=>{changeTab('tracker');setSelected(null);setModal('add')}}>Собрать свою коллекцию <ArrowUpRight size={16}/></button><button className="text-btn" onClick={()=>changeTab('catalog')}>Посмотреть каталог <ArrowUpRight size={15}/></button></div>
+      <div className="hero-note"><span className="hero-note-dot"/> ДЛЯ ТЕХ, КТО ПОМНИТ И ЛЮБИТ КАЖДУЮ КУКЛУ</div>
+     </div>
+     <div className="home-hero-art" aria-label="Декоративная композиция коллекции кукол">
+      <div className="art-sun"></div><div className="art-orbit orbit-one"></div><div className="art-orbit orbit-two"></div>
+      <div className="art-doll-card art-card-one"><span>01 / YOUR WISHLIST</span><b>Bratz<br/>generation</b><i>♡</i></div>
+      <div className="art-doll-card art-card-two"><span>02 / THE ARCHIVE</span><b>Find your<br/>favorite</b><i>✳</i></div>
+      <div className="art-sticker">DOLL<br/>LOVE<br/><small>CLUB</small></div>
+      <div className="art-caption">твоя история<br/>начинается здесь</div>
+     </div>
+    </section>
+    <section className="how-section">
+     <div className="section-intro"><div><p className="kicker">НЕ СЛОЖНЕЕ, ЧЕМ СОБИРАТЬ КОЛЛЕКЦИЮ</p><h2>Как это <em>работает</em></h2></div><p>Всё для охоты за любимыми куклами — в одном уютном пространстве.</p></div>
+     <div className="steps-grid">
+      <article className="step-card step-pink"><span className="step-number">01</span><div className="step-icon">♡</div><h3>Собери список хотелок</h3><p>Добавляй кукол вручную или из каталога, указывай желаемую цену, состояние и ссылки на объявления.</p><button onClick={()=>{changeTab('tracker');setSelected(null);setModal('add')}}>Перейти к хотелкам <ArrowUpRight size={14}/></button></article>
+      <article className="step-card step-yellow"><span className="step-number">02</span><div className="step-icon">✳</div><h3>Найди свою куклу</h3><p>Изучай архив по брендам, сериям, персонажам и годам выпуска. Возможно, здесь ждёт именно она.</p><button onClick={()=>changeTab('catalog')}>Перейти в каталог <ArrowUpRight size={14}/></button></article>
+      <article className="step-card step-green"><span className="step-number">03</span><div className="step-icon">⌁</div><h3>Подключи Telegram-бота</h3><p>Добавь хотелки и настрой поиск. Когда появится подходящее объявление на Авито по твоей цене, бот пришлёт уведомление.</p><button onClick={()=>setToast('Подключение Telegram-бота будет доступно после запуска интеграции')}>О боте и уведомлениях <ArrowUpRight size={14}/></button></article>
+      <article className="step-card step-lilac"><span className="step-number">04</span><div className="step-icon">✧</div><h3>Попроси о помощи</h3><p>Если продавец не отправляет в твой город, обратись к сообществу помощников — возможно, кто-то сможет выкупить куклу.</p><button onClick={()=>changeTab('city')}>Найти помощника <ArrowUpRight size={14}/></button></article>
+     </div>
+    </section>
+    <section className="wishlist-promo">
+     <div className="promo-ornament">♡</div><div><p className="kicker">НАЧНИ С МАЛЕНЬКОЙ МЕЧТЫ</p><h2>Напиши свои <em>хотелки</em></h2><p>Сохрани имена кукол, которые давно ищешь. Добавь ссылку на объявление, желаемую цену и отметь, насколько сильно хочешь эту находку.</p><button className="primary-btn" onClick={()=>{changeTab('tracker');setSelected(null);setModal('add')}}>Открыть мой список <ArrowUpRight size={15}/></button></div>
+     <div className="promo-side"><span>YOUR NEXT</span><b>favorite<br/>doll is<br/>out there.</b><small>KEEP LOOKING · KEEP COLLECTING</small></div>
+    </section>
+    <section className="catalog-promo">
+     <div><p className="kicker">БОЛЬШОЙ КУКОЛЬНЫЙ АРХИВ</p><h2>Не знаешь, кого искать? <em>Загляни в каталог.</em></h2><p>Листай поколения, серии и персонажей. Вспоминай любимых героинь детства и открывай новые коллекционные миры.</p><button className="outline-btn" onClick={()=>changeTab('catalog')}>Посмотреть кукол <ArrowUpRight size={15}/></button></div>
+     <div className="catalog-promo-stamp"><span>BRATZ</span><b>BARBIE</b><span>MONSTER<br/>HIGH</span><b>MY SCENE</b></div>
+    </section>
+    <section className="telegram-promo">
+     <div className="telegram-mark"><Send size={27}/></div><div><p className="kicker">ТВОЙ ЛИЧНЫЙ ПОМОЩНИК В ПОИСКЕ</p><h2>Умные уведомления — чтобы не пропустить находку</h2><p>В будущем Telegram-бот будет проверять новые объявления на Авито и сообщать, если появится кукла из твоего списка по подходящей цене. Функция описана как часть проекта; автоматический поиск ещё предстоит подключить.</p></div><button className="primary-btn" onClick={()=>setToast('Telegram-интеграция пока не подключена')}>Подключить бот <ArrowUpRight size={15}/></button>
+    </section>
+    <section className="community-promo"><div><p className="kicker">КОЛЛЕКЦИОНЕРЫ ПОМОГАЮТ КОЛЛЕКЦИОНЕРАМ</p><h2>Нашла куклу в другом городе?</h2><p>Если продавец не готов отправлять заказ, можно оставить заявку и найти человека, который поможет проверить и забрать покупку на месте.</p><button className="primary-btn" onClick={()=>changeTab('city')}>Сообщество помощников <ArrowUpRight size={15}/></button></div><div className="community-bubble"><span>♡</span><b>found<br/>with love</b><small>LOCAL DOLL HUNTERS</small></div></section>
+   </div>}
    {tab==='tracker'&&<><section className="page-heading"><div><p className="kicker">ТВОЯ КОЛЛЕКЦИЯ · ТВОИ ПРАВИЛА</p><h1>Мой <em>трекер</em></h1><p className="intro">Все куклы, за которыми охотишься. В одном месте и ни одной потерянной хотелки.</p></div><button className="primary-btn" onClick={()=>{setSelected(null);setModal('add')}}><Plus size={17}/> Добавить хотелку</button></section>
     <div className="stat-grid"><Stat label="В списке" value={String(wishlist.filter(x=>!x.purchased).length).padStart(2,'0')} icon={<Heart/>}/><Stat label="Горящий поиск" value={String(wishlist.filter(x=>x.priority==='hot'&&!x.purchased).length).padStart(2,'0')} icon={<Sparkles/>}/><Stat label="Уже куплено" value={String(wishlist.filter(x=>x.purchased).length).padStart(2,'0')} icon={<ShoppingBag/>}/></div>
     <div className="toolbar"><div className="searchbox"><Search size={17}/><input placeholder="Найти куклу в своём списке..." value={query} onChange={e=>setQuery(e.target.value)}/>{query&&<button onClick={()=>setQuery('')}><X size={15}/></button>}</div><div className="filter-wrap"><SlidersHorizontal size={16}/><select value={priorityFilter} onChange={e=>setPriorityFilter(e.target.value)}><option>Все приоритеты</option>{Object.values(priorityLabels).map(p=><option key={p}>{p}</option>)}</select></div></div>
