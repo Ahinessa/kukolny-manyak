@@ -125,3 +125,14 @@ html{scroll-behavior:smooth}
 .home-hero-copy{display:flex;flex-direction:column;align-items:flex-start;gap:0;}
 .home-hero-copy .home-lead{margin:0;line-height:1.85;}
 .home-hero-copy .home-actions{margin-top:28px;}
+
+
+/* Pin the three header zones to their own grid columns on desktop */
+@media(min-width:761px){
+ .topbar{display:grid!important;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)!important;}
+ .topbar>.header-nav-left{grid-column:1!important;grid-row:1!important;justify-self:start!important;}
+ .topbar>.brand-centered{grid-column:2!important;grid-row:1!important;}
+ .topbar>.header-right{grid-column:3!important;grid-row:1!important;justify-self:end!important;margin-left:auto!important;display:flex!important;visibility:visible!important;opacity:1!important;position:relative!important;right:0!important;z-index:5!important;min-width:112px!important;}
+ .topbar>.header-right>.header-icon{display:grid!important;visibility:visible!important;opacity:1!important;width:34px!important;height:34px!important;flex:0 0 34px!important;}
+}
+.toast{right:24px!important;left:auto!important;bottom:24px!important;top:auto!important;max-width:min(420px,calc(100vw - 32px));white-space:normal!important;line-height:1.45!important;z-index:100!important;}
