@@ -31,10 +31,11 @@ function App() {
  const [toast,setToast]=useState('')
  useEffect(()=>{if(!supabase)return;supabase.auth.getSession().then(({data})=>setUser(data.session?.user??null));const {data:{subscription}}=supabase.auth.onAuthStateChange((_event,session)=>setUser(session?.user??null));return()=>subscription.unsubscribe()},[])
  useEffect(()=>{
-  if(!supabase||!user){setWishlist([]);return}
+  const client=supabase
+  if(!client||!user){setWishlist([]);return}
   let active=true
   const load=async()=>{
-   const {data,error}=await supabase.from('wishlist_items').select('*').order('created_at',{ascending:false})
+   const {data,error}=await client.from('wishlist_items').select('*').order('created_at',{ascending:false})
    if(!active)return
    if(error){setToast('Не удалось загрузить хотелки: '+error.message);return}
    const rows=(data??[]) as WishlistRow[]
