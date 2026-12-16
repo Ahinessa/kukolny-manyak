@@ -5,7 +5,7 @@ export type Doll = {
   character: string; image: string; condition?: string
 }
 export type WishlistItem = Doll & {
-  priority: Priority; targetPrice: string; platform: Platform; note: string; purchased: boolean; createdAt: number
+  priority: Priority; targetPrice: string; platform: Platform; note: string; purchased: boolean; createdAt: number; listingUrl?: string; condition?: string
 }
 export type CityRequest = {
   id: string; title: string; description: string; city: string; budget: string
