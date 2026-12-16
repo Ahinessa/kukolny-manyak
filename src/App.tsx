@@ -8,7 +8,7 @@ const priorityLabels: Record<Priority,string> = {hot:'Хочу, не могу',s
 const platformLabels: Record<Platform,string> = {ru:'Россия',world:'Зарубеж',any:'Везде'}
 const initial: WishlistItem[] = []
 function loadWishlist(): WishlistItem[] {
- try { const raw=localStorage.getItem('km-wishlist'); return raw ? JSON.parse(raw) as WishlistItem[] : initial } catch { return initial }
+ try { const raw=localStorage.getItem('km-wishlist'); return raw ? (JSON.parse(raw) as WishlistItem[]).filter(item=>!['d2','d4','d7'].includes(item.id)) : initial } catch { return initial }
 }
 function App() {
  const [tab,setTab]=useState<Tab>('home')
