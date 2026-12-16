@@ -30,7 +30,24 @@ function App() {
  const [mobileMenu,setMobileMenu]=useState(false)
  const [toast,setToast]=useState('')
  useEffect(()=>{if(!supabase)return;supabase.auth.getSession().then(({data})=>setUser(data.session?.user??null));const {data:{subscription}}=supabase.auth.onAuthStateChange((_event,session)=>setUser(session?.user??null));return()=>subscription.unsubscribe()},[])
- useEffect(()=>{if(!supabase||!user){setWishlist([]);return}let active=true;supabase.from('wishlist_items').select('*').order('created_at',{ascending:false}).then(({data,error})=>{if(!active)return;if(error){setToast('Не удалось загрузить хотелки: '+error.message)}else{setWishlist((data as WishlistRow[]).map(row=>{const match=dolls.find(d=>d.name===row.doll_name&&d.brand===row.brand);return {...(match??{id:row.id,name:row.doll_name,brand:row.brand??'Другое',year:row.release_year??0,era:'',series:row.collection_name??'',character:row.character_name??'',image:'https://images.unsplash.com/photo-1607453998774-d533f65dac99?auto=format&fit=crop&w=700&q=85'}),id:row.id,listingUrl:row.listing_url??undefined,condition:conditionFromDb[row.desired_condition]??'Неважно',priority:row.priority==='want'?'hot':row.priority==='really_want'?'soon':'later',targetPrice:row.target_price===null?'':String(row.target_price),platform:row.search_platform==='russia'?'ru':row.search_platform==='international'?'world':'any',note:row.note??'',purchased:row.purchased,createdAt:new Date(row.created_at).getTime()}}))}}return()=>{active=false}},[user])
+ useEffect(()=>{
+  if(!supabase||!user){setWishlist([]);return}
+  let active=true
+  const load=async()=>{
+   const {data,error}=await supabase.from('wishlist_items').select('*').order('created_at',{ascending:false})
+   if(!active)return
+   if(error){setToast('Не удалось загрузить хотелки: '+error.message);return}
+   const rows=(data??[]) as WishlistRow[]
+   const items:WishlistItem[]=rows.map(row=>{
+    const match=dolls.find(d=>d.name===row.doll_name&&d.brand===row.brand)
+    const base:Doll=match??{id:row.id,name:row.doll_name,brand:row.brand??'Другое',year:row.release_year??0,era:'',series:row.collection_name??'',character:row.character_name??'',image:'https://images.unsplash.com/photo-1607453998774-d533f65dac99?auto=format&fit=crop&w=700&q=85'}
+    return {...base,id:row.id,listingUrl:row.listing_url??undefined,condition:conditionFromDb[row.desired_condition]??'Неважно',priority:(row.priority==='want'?'hot':row.priority==='really_want'?'soon':'later') as Priority,targetPrice:row.target_price===null?'':String(row.target_price),platform:(row.search_platform==='russia'?'ru':row.search_platform==='international'?'world':'any') as Platform,note:row.note??'',purchased:row.purchased,createdAt:new Date(row.created_at).getTime()}
+   })
+   setWishlist(items)
+  }
+  void load()
+  return()=>{active=false}
+ },[user])
  useEffect(()=>{if(!toast)return;const t=setTimeout(()=>setToast(''),2600);return()=>clearTimeout(t)},[toast])
  const addDoll=async(d:Doll,p:Priority,price:string,platform:Platform,note:string)=>{
   if(!supabase||!user){setAuthOpen(true);return}
