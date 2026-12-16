@@ -41,7 +41,7 @@ function App() {
    const rows=(data??[]) as WishlistRow[]
    const items:WishlistItem[]=rows.map(row=>{
     const match=dolls.find(d=>d.name===row.doll_name&&d.brand===row.brand)
-    const base:Doll=match??{id:row.id,name:row.doll_name,brand:row.brand??'Другое',year:row.release_year??0,era:'',series:row.collection_name??'',character:row.character_name??'',image:'https://images.unsplash.com/photo-1607453998774-d533f65dac99?auto=format&fit=crop&w=700&q=85'}
+    const base:Doll=match??{id:row.id,name:row.doll_name,brand:row.brand??'Другое',year:row.release_year??0,era:'',series:row.collection_name??'',character:row.character_name??'',image:''}
     return {...base,id:row.id,listingUrl:row.listing_url??undefined,condition:conditionFromDb[row.desired_condition]??'Неважно',priority:(row.priority==='want'?'hot':row.priority==='really_want'?'soon':'later') as Priority,targetPrice:row.target_price===null?'':String(row.target_price),platform:(row.search_platform==='russia'?'ru':row.search_platform==='international'?'world':'any') as Platform,note:row.note??'',purchased:row.purchased,createdAt:new Date(row.created_at).getTime()}
    })
    setWishlist(items)
