@@ -105,3 +105,23 @@ html{scroll-behavior:smooth}
 .home-hero{background:#fcf3f0!important}.wishlist-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}.wishlist-heading .intro{margin-top:12px}.modal-head .kicker{display:none}.form-hint{font-size:11px;line-height:1.65;color:#927e76;margin:-4px 0 4px}@media(max-width:980px){.wishlist-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.wishlist-grid{grid-template-columns:1fr}}
 
 .account-chip{position:fixed;right:22px;bottom:22px;z-index:25;border:1px solid #e8d9ce;background:#fffaf5;color:#81534d;border-radius:999px;padding:9px 13px;display:flex;align-items:center;gap:7px;font-size:10px;box-shadow:0 5px 18px #4b2a2015;max-width:260px;overflow:hidden;text-overflow:ellipsis}.account-chip:hover{background:#f7e8e2}.form-body button:disabled{opacity:.6;cursor:wait}
+
+
+/* Header alignment and breathing room */
+.topbar .header-right{display:flex!important;visibility:visible!important;opacity:1!important;justify-self:end!important;align-items:center!important;gap:9px!important;min-width:112px!important;}
+.topbar .header-right .header-icon{display:grid!important;visibility:visible!important;opacity:1!important;flex:0 0 34px!important;width:34px!important;height:34px!important;}
+.topbar .header-right .telegram-icon{display:grid!important;}
+@media(max-width:480px){.topbar .header-right .header-icon:nth-child(2){display:none!important;}}
+.header-nav-left{justify-self:start;}
+
+/* Give homepage promo blocks a clear text rhythm */
+.wishlist-promo>div:nth-child(2),.catalog-promo>div:first-child,.community-promo>div:first-child{display:flex;flex-direction:column;align-items:flex-start;gap:16px;}
+.wishlist-promo h2,.catalog-promo h2,.community-promo h2{margin:0!important;}
+.wishlist-promo p:not(.kicker),.catalog-promo p:not(.kicker),.community-promo p:not(.kicker){margin:0!important;line-height:1.85!important;}
+.wishlist-promo .primary-btn,.catalog-promo .outline-btn,.community-promo .primary-btn{margin-top:4px!important;}
+.telegram-promo>div:nth-child(2){display:flex;flex-direction:column;gap:15px;}
+.telegram-promo h2{margin:0!important;line-height:1.16!important;}
+.telegram-promo p:not(.kicker){margin:0!important;line-height:1.85!important;}
+.home-hero-copy{display:flex;flex-direction:column;align-items:flex-start;gap:0;}
+.home-hero-copy .home-lead{margin:0;line-height:1.85;}
+.home-hero-copy .home-actions{margin-top:28px;}
