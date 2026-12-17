@@ -488,3 +488,14 @@ html{scroll-behavior:smooth}
   .wish-actions select{font-size:9px!important;padding-left:10px!important}
   .wish-actions .bought-btn{font-size:9px!important;padding:0 10px!important}
 }
+
+/* Compact account modal */
+.account-panel{gap:14px!important}
+.account-email,.account-telegram{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border:1px solid #e8e0d6;border-radius:14px;background:#fffdf9}
+.account-email{align-items:flex-start;flex-direction:column;gap:4px}
+.account-email b{font-size:14px;overflow-wrap:anywhere}
+.account-telegram p{margin:4px 0 0}
+.telegram-status{font-size:10px;color:#8b8178}
+.telegram-status.connected{color:#557c55}
+.account-panel .outline-btn{width:100%;justify-content:center}
+.account-panel .text-btn{align-self:center}
