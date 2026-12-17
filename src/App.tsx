@@ -161,6 +161,7 @@ function WishCard({doll,onPriority,onBought,onDelete,onEdit}:{doll:WishlistItem;
   <div className="wish-content">
    <div className="wish-brand">{[doll.brand,doll.year||null,doll.series||null].filter(Boolean).join(' · ')}</div>
    <h3 title={doll.name}>{displayName}</h3>
+   <div className="wish-title-divider"/>
    <div className="wish-details"><span><MapPin size={13}/>{platformLabels[doll.platform]}</span><span><Bookmark size={13}/>{doll.targetPrice?doll.targetPrice+' ₽':'Цена не задана'}</span></div>
    <p className={'wish-note'+(doll.note?'':' wish-note-empty')}>{doll.note?'«'+doll.note+'»':''}</p>
    <div className="wish-actions">
