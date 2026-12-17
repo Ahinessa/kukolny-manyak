@@ -379,3 +379,112 @@ html{scroll-behavior:smooth}
  .wish-actions select{font-size:8px!important;padding:7px 22px 7px 9px!important;background-position:right 7px center!important}
  .wish-actions .bought-btn{font-size:8px!important;padding:0 8px!important}
 }
+
+
+/* Wishlist card — reference layout: balanced typography and section rhythm */
+.wish-card{
+  height:350px!important;
+  min-height:350px!important;
+  border-radius:24px!important;
+  display:flex!important;
+  flex-direction:column!important;
+  overflow:hidden!important;
+}
+.wish-photo{
+  height:164px!important;
+  min-height:164px!important;
+  flex:0 0 164px!important;
+  position:relative!important;
+  border-radius:23px 23px 0 0!important;
+  overflow:hidden!important;
+}
+.wish-photo>img{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  object-fit:cover!important;
+}
+.wish-content{
+  flex:1 1 auto!important;
+  min-height:0!important;
+  display:flex!important;
+  flex-direction:column!important;
+  padding:12px 14px 13px!important;
+  gap:0!important;
+}
+.wish-brand{
+  min-height:15px!important;
+  height:15px!important;
+  margin:0 0 4px!important;
+  font:10px/15px 'DM Sans',sans-serif!important;
+  letter-spacing:.1px!important;
+}
+.wish-content h3{
+  height:auto!important;
+  min-height:42px!important;
+  max-height:42px!important;
+  margin:0!important;
+  font:600 19px/1.12 'Playfair Display',serif!important;
+  display:-webkit-box!important;
+  -webkit-box-orient:vertical!important;
+  -webkit-line-clamp:2!important;
+  overflow:hidden!important;
+}
+.wish-title-divider{
+  display:block!important;
+  flex:0 0 1px!important;
+  height:1px!important;
+  width:100%!important;
+  margin:8px 0 0!important;
+  background:#e9e1d8!important;
+}
+.wish-details{
+  flex:0 0 25px!important;
+  height:25px!important;
+  min-height:25px!important;
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  gap:8px!important;
+  margin:10px 0 0!important;
+  padding:0!important;
+  line-height:1!important;
+  font-size:10px!important;
+}
+.wish-details span{
+  display:inline-flex!important;
+  align-items:center!important;
+  gap:5px!important;
+  min-width:0!important;
+  white-space:nowrap!important;
+}
+.wish-note,.wish-note-empty{display:none!important}
+.wish-actions{
+  flex:0 0 36px!important;
+  height:36px!important;
+  min-height:36px!important;
+  display:flex!important;
+  align-items:stretch!important;
+  gap:7px!important;
+  margin: auto 0 0!important;
+  padding-top:0!important;
+}
+.wish-actions select,.wish-actions .bought-btn{
+  height:36px!important;
+  min-height:36px!important;
+  box-sizing:border-box!important;
+  font-size:10px!important;
+}
+.wish-actions select{flex:1 1 0!important;min-width:0!important}
+.wish-actions .bought-btn{flex:0 0 auto!important;white-space:nowrap!important}
+@media(max-width:650px){
+  .wish-card{height:350px!important;min-height:350px!important}
+  .wish-photo{height:164px!important;min-height:164px!important;flex-basis:164px!important}
+  .wish-content{padding:11px 12px 12px!important}
+  .wish-brand{font-size:9px!important}
+  .wish-content h3{font-size:18px!important;line-height:1.12!important}
+  .wish-details{font-size:9px!important;margin-top:9px!important}
+  .wish-actions{gap:6px!important}
+  .wish-actions select{font-size:9px!important;padding-left:10px!important}
+  .wish-actions .bought-btn{font-size:9px!important;padding:0 10px!important}
+}
