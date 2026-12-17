@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Search, Heart, Package, Globe2, MapPin, Plus, X, Check, SlidersHorizontal, ChevronDown, Menu, ShieldCheck, Star, ArrowUpRight, ShoppingBag, UserRound, Clock3, Send, Bookmark, Trash2, ScanFace } from 'lucide-react'
+import { Search, Heart, Package, Globe2, MapPin, Plus, X, Check, SlidersHorizontal, ChevronDown, Menu, ShieldCheck, Star, ArrowUpRight, ShoppingBag, UserRound, Clock3, Send, Bookmark, Trash2, ScanFace, Pencil } from 'lucide-react'
 import { dolls, demoRequests, helpers, intlHelpers } from './data'
 import type { Doll, WishlistItem, Priority, Platform, CityRequest } from './types'
 import type { User } from '@supabase/supabase-js'
@@ -26,8 +26,9 @@ function App() {
  const [brand,setBrand]=useState('Все бренды')
  const [catalogKind,setCatalogKind]=useState<'dolls'|'figures'>('dolls')
  const [priorityFilter,setPriorityFilter]=useState('Все приоритеты')
- const [modal,setModal]=useState<'add'|'city'|'world'|null>(null)
+ const [modal,setModal]=useState<'add'|'edit'|'city'|'world'|null>(null)
  const [selected,setSelected]=useState<Doll|null>(null)
+ const [editingWish,setEditingWish]=useState<WishlistItem|null>(null)
  const [mobileMenu,setMobileMenu]=useState(false)
  const [toast,setToast]=useState('')
  useEffect(()=>{if(!supabase)return;supabase.auth.getSession().then(({data})=>setUser(data.session?.user??null));const {data:{subscription}}=supabase.auth.onAuthStateChange((_event,session)=>setUser(session?.user??null));return()=>subscription.unsubscribe()},[])
@@ -58,6 +59,23 @@ function App() {
   const {data,error}=await supabase.from('wishlist_items').insert({user_id:user.id,image_url:d.image||null,doll_name:d.name,character_name:d.character||null,brand:d.brand==='Не определён'?null:d.brand,collection_name:d.series||null,release_year:d.year||null,desired_condition:conditionToDb[d.condition??'Неважно']??'any',priority:priorityDb,target_price:price?Number(price):null,search_platform:platformDb,note:note||null}).select('*').single()
   if(error){setToast('Не удалось сохранить: '+error.message);return}
   const row=data as WishlistRow;setWishlist(v=>[{...d,id:row.id,priority:p,targetPrice:price,platform,note,purchased:false,createdAt:Date.now()},...v]);setToast('Добавлено в твои хотелки');setModal(null)
+ }
+ const updateWish=async(id:string,d:Doll,p:Priority,price:string,platform:Platform,note:string)=>{
+  if(!supabase||!user){setAuthOpen(true);return}
+  const priorityDb=p==='hot'?'want':p==='soon'?'really_want':'someday'
+  const platformDb=platform==='ru'?'russia':platform==='world'?'international':'any'
+  const patch={
+   image_url:d.image||null,doll_name:d.name,character_name:d.character||null,
+   brand:d.brand==='Не определён'?null:d.brand,collection_name:d.series||null,
+   release_year:d.year||null,desired_condition:conditionToDb[d.condition??'Неважно']??'any',
+   priority:priorityDb,target_price:price?Number(price):null,search_platform:platformDb,note:note||null
+  }
+  const {error}=await supabase.from('wishlist_items').update(patch).eq('id',id)
+  if(error){setToast('Не удалось обновить хотелку: '+error.message);return}
+  setWishlist(items=>items.map(item=>item.id===id?{...item,...d,priority:p,targetPrice:price,platform,note,condition:d.condition??'Неважно'}:item))
+  setToast('Изменения сохранены')
+  setEditingWish(null)
+  setModal(null)
  }
  const filteredDolls=useMemo(()=>dolls.filter(d=>(brand==='Все бренды'||d.brand===brand)&&(!query||[d.name,d.brand,d.series,d.character,String(d.year)].join(' ').toLowerCase().includes(query.toLowerCase()))),[brand,query])
  const filteredWish=wishlist.filter(d=>(priorityFilter==='Все приоритеты'||priorityLabels[d.priority]===priorityFilter)&&(!query||[d.name,d.brand,d.series].join(' ').toLowerCase().includes(query.toLowerCase())))
@@ -109,7 +127,7 @@ function App() {
    {tab==='tracker'&&<><section className="page-heading"><div><h1>Мои <em>хотелки</em></h1><p className="intro">Все, за которыми охотишься, в одном месте. И ни одной потерянной хотелки.</p></div><button className="primary-btn" onClick={()=>{setSelected(null);if(user)setModal('add');else setAuthOpen(true)}}><Plus size={17}/> Добавить хотелку</button></section>
     <div className="toolbar"><div className="searchbox"><Search size={17}/><input placeholder="Найти куклу в своём списке..." value={query} onChange={e=>setQuery(e.target.value)}/>{query&&<button onClick={()=>setQuery('')}><X size={15}/></button>}</div><div className="filter-wrap"><SlidersHorizontal size={16}/><select value={priorityFilter} onChange={e=>setPriorityFilter(e.target.value)}><option>Все приоритеты</option>{Object.values(priorityLabels).map(p=><option key={p}>{p}</option>)}</select></div></div>
     <div className="section-label wishlist-count-label"><span>В списке</span><span className="muted">{filteredWish.filter(x=>!x.purchased).length}</span></div>
-    <div className="wishlist-grid">{filteredWish.filter(x=>!x.purchased).map(d=><WishCard key={d.id} doll={d} onPriority={async p=>{const value=p==='hot'?'want':p==='soon'?'really_want':'someday';const {error}=await supabase!.from('wishlist_items').update({priority:value}).eq('id',d.id);if(error)setToast(error.message);else setWishlist(v=>v.map(x=>x.id===d.id?{...x,priority:p}:x))}} onBought={async()=>{const {error}=await supabase!.from('wishlist_items').update({purchased:true}).eq('id',d.id);if(error)setToast(error.message);else{setWishlist(v=>v.map(x=>x.id===d.id?{...x,purchased:true}:x));setToast('Поздравляем с пополнением коллекции!')}}} onDelete={async()=>{const {error}=await supabase!.from('wishlist_items').delete().eq('id',d.id);if(error)setToast(error.message);else setWishlist(v=>v.filter(x=>x.id!==d.id))}}/>)}{filteredWish.filter(x=>!x.purchased).length===0&&<Empty text="Здесь появятся куклы, за которыми ты охотишься. Добавь первую хотелку!"/>}</div>
+    <div className="wishlist-grid">{filteredWish.filter(x=>!x.purchased).map(d=><WishCard key={d.id} doll={d} onEdit={()=>{setEditingWish(d);setModal('edit')}} onPriority={async p=>{const value=p==='hot'?'want':p==='soon'?'really_want':'someday';const {error}=await supabase!.from('wishlist_items').update({priority:value}).eq('id',d.id);if(error)setToast(error.message);else setWishlist(v=>v.map(x=>x.id===d.id?{...x,priority:p}:x))}} onBought={async()=>{const {error}=await supabase!.from('wishlist_items').update({purchased:true}).eq('id',d.id);if(error)setToast(error.message);else{setWishlist(v=>v.map(x=>x.id===d.id?{...x,purchased:true}:x));setToast('Поздравляем с пополнением коллекции!')}}} onDelete={async()=>{const {error}=await supabase!.from('wishlist_items').delete().eq('id',d.id);if(error)setToast(error.message);else setWishlist(v=>v.filter(x=>x.id!==d.id))}}/>)}{filteredWish.filter(x=>!x.purchased).length===0&&<Empty text="Здесь появятся куклы, за которыми ты охотишься. Добавь первую хотелку!"/>}</div>
     {wishlist.some(x=>x.purchased)&&<><div className="section-label bought-label"><span>УЖЕ В КОЛЛЕКЦИИ</span><span className="muted">{wishlist.filter(x=>x.purchased).length} КУКОЛ</span></div><div className="bought-list">{wishlist.filter(x=>x.purchased).map(d=><div className="bought-row" key={d.id}><img src={d.image}/><span><b>{d.name}</b><small>{d.brand} · {d.year}</small></span><span className="bought-tag"><Check size={13}/> Куплено</span><button className="icon-btn" onClick={async()=>{const {error}=await supabase!.from('wishlist_items').update({purchased:false}).eq('id',d.id);if(error)setToast(error.message);else setWishlist(v=>v.map(x=>x.id===d.id?{...x,purchased:false}:x))}}>Вернуть</button></div>)}</div></>}
    </>}
    {tab==='catalog'&&<><section className="page-heading"><div><h1>Каталог <em>коллекций</em></h1><p className="intro">Исследуй бренды, серии и персонажей. Ищи ту самую.</p></div></section>
@@ -121,16 +139,38 @@ function App() {
    {tab==='world'&&<><section className="page-heading"><div><p className="kicker">ПОКУПКИ БЕЗ ГРАНИЦ</p><h1>Зарубежный <em>выкуп</em></h1><p className="intro">Иностранные магазины, eBay и локальные площадки — ближе, чем кажется.</p></div><button className="primary-btn" onClick={()=>setModal('world')}><Plus size={17}/> Оставить заявку</button></section><div className="world-hero"><div className="world-stamp"><Globe2 size={32}/><span>WORLD<br/>DOLL<br/>HUNT</span></div><div><p className="kicker">ДВА ПУТИ К НАХОДКЕ</p><h2>Как устроен зарубежный выкуп?</h2><p>Выбери удобный сценарий — в зависимости от площадки, способа оплаты и того, где находится продавец.</p></div></div><div className="scenario-grid"><div className="scenario-card"><span className="scenario-num">01 / САМОСТОЯТЕЛЬНО</span><h3>Оплата иностранной картой</h3><p>Нашёл нужную куклу в магазине или на площадке? Помощник оплатит заказ своей картой и организует доставку.</p><span className="scenario-foot">ПОМОЩЬ С ОПЛАТОЙ</span></div><div className="scenario-card"><span className="scenario-num">02 / ПОД КЛЮЧ</span><h3>Байер и сборная посылка</h3><p>Помощник выкупит лоты у продавцов, примет их на свой адрес и отправит одной коробкой.</p><span className="scenario-foot">ВЫКУП + КОНСОЛИДАЦИЯ</span></div></div><div className="section-label"><span>МЕЖДУНАРОДНЫЕ ПОМОЩНИКИ</span><span className="muted">ДЕМО-ПРОФИЛИ</span></div><div className="intl-grid">{intlHelpers.map(h=><div className="intl-card" key={h.name}><div className="intl-top"><span className="helper-avatar"><Globe2 size={19}/></span><span className="online-dot">НА СВЯЗИ</span></div><h3>{h.name}</h3><p className="intl-region">{h.region}</p><div className="intl-stats"><span>Комиссия<b>{h.fee}</b></span><span>Сроки<b>{h.time}</b></span></div><div className="box-status"><Package size={14}/>{h.box}</div><div className="rating"><Star size={14} fill="currentColor"/> {h.rating} <span>({h.reviews} отзывов · демо)</span></div><button className="outline-btn" onClick={()=>setToast('Демо: форма связи с помощником будет подключена позже')}>Связаться <ArrowUpRight size={15}/></button></div>)}</div><div className="notice world-notice"><ShieldCheck size={20}/><span><b>О международной логистике.</b> Итоговая стоимость складывается из цены куклы, комиссии помощника, доставки по стране продавца, международной пересылки и возможных таможенных платежей. Сроки и правила зависят от направления.</span></div></>}
    <footer><span>КУКОЛЬНЫЙ МАНЬЯК © 2026</span><span>СОБИРАЙ СВОЮ ИСТОРИЮ, ПО ОДНОЙ КУКЛЕ ЗА РАЗ.</span><span>ВЕРСИЯ 0.1 · MVP</span></footer>
   </main>
-  {modal&&user&&<Modal title={modal==='add'?'Добавить хотелку':modal==='city'?'Новая заявка на выкуп':'Заявка на зарубежный выкуп'} onClose={()=>setModal(null)}><FormContent mode={modal} doll={selected} onAdd={(d,p,price,platform,note)=>{void addDoll({...d},p,price,platform,note)}} onSubmit={()=>{setModal(null);setToast('Заявка сохранена в демо-режиме')}}/></Modal>}
+  {modal&&user&&<Modal title={modal==='add'?'Добавить хотелку':modal==='edit'?'Редактировать хотелку':modal==='city'?'Новая заявка на выкуп':'Заявка на зарубежный выкуп'} onClose={()=>{setModal(null);setEditingWish(null)}}><FormContent key={modal==='edit'?editingWish?.id:'new'} mode={modal} doll={selected} wish={editingWish} onAdd={(d,p,price,platform,note)=>{void addDoll({...d},p,price,platform,note)}} onUpdate={(d,p,price,platform,note)=>{if(editingWish)void updateWish(editingWish.id,{...d},p,price,platform,note)}} onSubmit={()=>{setModal(null);setToast('Заявка сохранена в демо-режиме')}}/></Modal>}
   {authOpen&&<Modal title={authMode==='signup'?'Сохраним твои хотелки?':'Войти в аккаунт'} onClose={()=>{setAuthOpen(false);setAuthError('')}}><form className="form-body" onSubmit={async e=>{e.preventDefault();if(!supabase){setAuthError('Не настроено подключение к базе данных.');return}setAuthBusy(true);setAuthError('');const result=authMode==='signup'?await supabase.auth.signUp({email:authEmail,password:authPassword,options:{emailRedirectTo:window.location.origin}}):await supabase.auth.signInWithPassword({email:authEmail,password:authPassword});setAuthBusy(false);if(result.error){setAuthError(result.error.message);return}setAuthOpen(false);setAuthPassword('');if(authMode==='signup'&&!result.data.session){setToast('Письмо для подтверждения отправлено на '+authEmail+'. Открой его и подтверди адрес.');return}setToast('Ты вошла в аккаунт')}}><p className="form-hint">Чтобы сохранить хотелки и не потерять их, создай личный аккаунт. Список будет привязан к твоей почте и доступен только после входа в этот аккаунт.</p><p className="form-hint">Укажи электронную почту и придумай пароль. Почта нужна только для входа и подтверждения аккаунта. Дополнительные личные данные запрашивать не будем.</p><label>Электронная почта<input type="email" required autoComplete="email" value={authEmail} onChange={e=>setAuthEmail(e.target.value)} placeholder="name@example.com"/></label><label>Пароль<input type="password" required minLength={6} autoComplete={authMode==='signup'?'new-password':'current-password'} value={authPassword} onChange={e=>setAuthPassword(e.target.value)} placeholder="Минимум 6 символов"/></label>{authError&&<p className="form-hint" style={{color:'#b64e4b'}}>{authError}</p>}<button className="primary-btn modal-submit" disabled={authBusy}>{authBusy?'Подожди…':authMode==='signup'?'Создать аккаунт':'Войти'}</button><button type="button" className="text-btn" onClick={()=>{setAuthMode(authMode==='signup'?'login':'signup');setAuthError('')}}>{authMode==='signup'?'Уже есть аккаунт? Войти':'Нет аккаунта? Зарегистрироваться'}</button></form></Modal>}
   {user&&<button className="account-chip" onClick={async()=>{await supabase?.auth.signOut();setToast('Ты вышла из аккаунта')}} title={user.email??'Аккаунт'}><UserRound size={14}/>{user.email}</button>}
   {toast&&<div className="toast"><Check size={16}/>{toast}</div>}
  </div>
 }
 
+function escapeRegExp(value:string){return value.replace(/[.*+?^${}()|[\]\\]/g,'\\function Stat({label,value,icon}:')}
 function Stat({label,value,icon}:{label:string;value:string;icon:React.ReactNode}){return <div className="stat-card"><span className="stat-icon">{icon}</span><span className="stat-value">{value}</span><span className="stat-label">{label}</span></div>}
-function WishCard({doll,onPriority,onBought,onDelete}:{doll:WishlistItem;onPriority:(p:Priority)=>void;onBought:()=>void;onDelete:()=>void}){
- return <article className="wish-card"><div className="wish-photo">{doll.image?<img src={doll.image} alt={doll.name}/>:<div className="wish-image-placeholder"><Heart size={28}/></div>}<span className={'priority '+doll.priority}>{priorityLabels[doll.priority]}</span><button className="delete-btn" title="Удалить" onClick={onDelete}><Trash2 size={15}/></button></div><div className="wish-content"><div className="wish-brand">{doll.brand}{doll.year?` · ${doll.year}`:''}</div><h3>{doll.name}</h3><p className="wish-series">{doll.series}</p><div className="wish-details"><span><MapPin size={13}/>{platformLabels[doll.platform]}</span><span><Bookmark size={13}/>{doll.targetPrice?doll.targetPrice+' ₽':'Цена не задана'}</span></div>{doll.note&&<p className="wish-note">«{doll.note}»</p>}<div className="wish-actions"><select value={doll.priority} onChange={e=>onPriority(e.target.value as Priority)} aria-label="Приоритет">{(Object.keys(priorityLabels) as Priority[]).map(p=><option value={p} key={p}>{priorityLabels[p]}</option>)}</select><button className="bought-btn" onClick={onBought}><Check size={14}/> Куплено</button></div></div></article>
+function WishCard({doll,onPriority,onBought,onDelete,onEdit}:{doll:WishlistItem;onPriority:(p:Priority)=>void;onBought:()=>void;onDelete:()=>void;onEdit:()=>void}){
+ const pattern=doll.series?new RegExp(escapeRegExp(doll.series),'ig'):null
+ const displayName=(pattern?doll.name.replace(pattern,'').replace(/\s{2,}/g,' ').replace(/^[\s·—–,:-]+|[\s·—–,:-]+$/g,'').trim():doll.name)||doll.name
+ return <article className="wish-card">
+  <div className="wish-photo">
+   {doll.image?<img src={doll.image} alt={doll.name}/>:<div className="wish-image-placeholder"><Heart size={28}/></div>}
+   <span className={'priority '+doll.priority}>{priorityLabels[doll.priority]}</span>
+   <div className="wish-photo-tools">
+    <button className="edit-btn" title="Редактировать" aria-label="Редактировать хотелку" onClick={onEdit}><Pencil size={14}/></button>
+    <button className="delete-btn" title="Удалить" aria-label="Удалить хотелку" onClick={onDelete}><Trash2 size={15}/></button>
+   </div>
+  </div>
+  <div className="wish-content">
+   <div className="wish-brand">{[doll.brand,doll.year||null,doll.series||null].filter(Boolean).join(' · ')}</div>
+   <h3 title={doll.name}>{displayName}</h3>
+   <div className="wish-details"><span><MapPin size={13}/>{platformLabels[doll.platform]}</span><span><Bookmark size={13}/>{doll.targetPrice?doll.targetPrice+' ₽':'Цена не задана'}</span></div>
+   <p className={'wish-note'+(doll.note?'':' wish-note-empty')}>{doll.note?'«'+doll.note+'»':''}</p>
+   <div className="wish-actions">
+    <select value={doll.priority} onChange={e=>onPriority(e.target.value as Priority)} aria-label="Приоритет">{(Object.keys(priorityLabels) as Priority[]).map(p=><option value={p} key={p}>{priorityLabels[p]}</option>)}</select>
+    <button className="bought-btn" onClick={onBought}><Check size={14}/> Куплено</button>
+   </div>
+  </div>
+ </article>
 }
 function Empty({text}:{text:string}){return <div className="empty-state"><div>♡</div><p>{text}</p></div>}
 function RequestCard({request:r,onRespond}:{request:CityRequest;onRespond:()=>void}){return <article className="request-card"><div className="request-top"><span className="request-city"><MapPin size={13}/>{r.city}</span><span className="request-date">{r.date}</span></div><h3>{r.title}</h3><p>{r.description}</p><div className="request-bottom"><span className="budget">{r.budget}</span><span className="request-author">от {r.author}</span><button onClick={onRespond}>Откликнуться <ArrowUpRight size={14}/></button></div></article>}
