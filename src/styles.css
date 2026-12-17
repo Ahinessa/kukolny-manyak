@@ -246,6 +246,6 @@ html{scroll-behavior:smooth}
 .extracted-image-preview span{font-size:13px;color:#5f574f}
 
 /* Clear, visible feedback during Avito extraction */
-.extraction-status{display:flex;align-items:center;gap:8px;padding:9px 11px;border:1px solid #e5d9ca;border-radius:10px;background:#faf6ef;color:#76685c;font-size:11px;line-height:1.5}
+.extraction-status{display:flex;align-items:flex-start;gap:9px;padding:10px 12px;border:1px solid #e5d9ca;border-radius:10px;background:#faf6ef;color:#76685c;font-size:11px;line-height:1.5}.extraction-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:3px}.extraction-current{font-weight:600;color:#65594e}.extraction-copy>span:not(.extraction-current){display:block}
 .extraction-spinner{width:13px;height:13px;flex:0 0 13px;border:2px solid #e6d5c5;border-top-color:#c44643;border-radius:50%;animation:extractionSpin .8s linear infinite}
 @keyframes extractionSpin{to{transform:rotate(360deg)}}
