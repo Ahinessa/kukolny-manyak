@@ -146,7 +146,6 @@ function App() {
  </div>
 }
 
-function Stat({label,value,icon}:')}
 function Stat({label,value,icon}:{label:string;value:string;icon:React.ReactNode}){return <div className="stat-card"><span className="stat-icon">{icon}</span><span className="stat-value">{value}</span><span className="stat-label">{label}</span></div>}
 function removeSeriesFromName(name:string,series:string){
  const index=name.toLocaleLowerCase().indexOf(series.toLocaleLowerCase())
