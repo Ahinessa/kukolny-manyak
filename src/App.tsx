@@ -148,9 +148,14 @@ function App() {
 
 function Stat({label,value,icon}:')}
 function Stat({label,value,icon}:{label:string;value:string;icon:React.ReactNode}){return <div className="stat-card"><span className="stat-icon">{icon}</span><span className="stat-value">{value}</span><span className="stat-label">{label}</span></div>}
+function removeSeriesFromName(name:string,series:string){
+ const index=name.toLocaleLowerCase().indexOf(series.toLocaleLowerCase())
+ if(index<0)return name
+ const cleaned=(name.slice(0,index)+" "+name.slice(index+series.length)).replace(/\\s{2,}/g," ").replace(/^[\\s·—–,:-]+|[\\s·—–,:-]+$/g,"").trim()
+ return cleaned||name
+}
 function WishCard({doll,onPriority,onBought,onDelete,onEdit}:{doll:WishlistItem;onPriority:(p:Priority)=>void;onBought:()=>void;onDelete:()=>void;onEdit:()=>void}){
- const pattern=doll.series||null
- const displayName=(pattern?doll.name.split(pattern).join('').replace(/\s{2,}/g,' ').replace(/^[\s·—–,:-]+|[\s·—–,:-]+$/g,'').trim():doll.name)||doll.name
+ const displayName=doll.series?removeSeriesFromName(doll.name,doll.series):doll.name
  return <article className="wish-card">
   <div className="wish-photo">
    {doll.image?<img src={doll.image} alt={doll.name}/>:<div className="wish-image-placeholder"><Heart size={28}/></div>}
