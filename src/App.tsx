@@ -151,7 +151,7 @@ function Stat({label,value,icon}:{label:string;value:string;icon:React.ReactNode
 function removeSeriesFromName(name:string,series:string){
  const index=name.toLocaleLowerCase().indexOf(series.toLocaleLowerCase())
  if(index<0)return name
- const cleaned=(name.slice(0,index)+" "+name.slice(index+series.length)).replace(/\\s{2,}/g," ").replace(/^[\\s·—–,:-]+|[\\s·—–,:-]+$/g,"").trim()
+ const cleaned=(name.slice(0,index)+" "+name.slice(index+series.length)).replace(/  +/g," ").replace(/^[-–—:,. ]+|[-–—:,. ]+$/g,"").trim()
  return cleaned||name
 }
 function WishCard({doll,onPriority,onBought,onDelete,onEdit}:{doll:WishlistItem;onPriority:(p:Priority)=>void;onBought:()=>void;onDelete:()=>void;onEdit:()=>void}){
