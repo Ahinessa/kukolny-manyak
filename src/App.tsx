@@ -7,7 +7,7 @@ import { supabase } from './lib/supabase'
 
 type Tab = 'home' | 'tracker' | 'catalog' | 'identify' | 'city' | 'world'
 const tabPaths: Record<Tab,string> = {home:'/',tracker:'/wishlist',catalog:'/catalog',identify:'/identify',city:'/transfer',world:'/transfer/world'}
-function tabFromPath(path:string):Tab { const p=path.replace(/\\/+$/, '') || '/'; if(p==='/wishlist')return 'tracker'; if(p==='/catalog')return 'catalog'; if(p==='/identify')return 'identify'; if(p==='/transfer')return 'city'; if(p==='/transfer/world')return 'world'; return 'home' }
+function tabFromPath(path:string):Tab { const p=path.replace(/\/+$/, '') || '/'; if(p==='/wishlist')return 'tracker'; if(p==='/catalog')return 'catalog'; if(p==='/identify')return 'identify'; if(p==='/transfer')return 'city'; if(p==='/transfer/world')return 'world'; return 'home' }
 const priorityLabels: Record<Priority,string> = {hot:'Хочу, не могу',soon:'Очень хочется',later:'Когда-нибудь'}
 const platformLabels: Record<Platform,string> = {ru:'Россия',world:'Зарубеж',any:'Везде'}
 const initial: WishlistItem[] = []
@@ -19,7 +19,7 @@ function App() {
  const [wishlist,setWishlist]=useState<WishlistItem[]>(initial)
  const [user,setUser]=useState<User|null>(null)
  const [authOpen,setAuthOpen]=useState(false)
- const [accountOpen,setAccountOpen]=useState(()=>window.location.pathname.replace(/\\/+$/,'')==='/account')
+ const [accountOpen,setAccountOpen]=useState(()=>window.location.pathname.replace(/\/+$/,'')==='/account')
  const [telegramProfile,setTelegramProfile]=useState<{telegram_chat_id:number|null;telegram_username:string|null;telegram_first_name:string|null;telegram_connected_at:string|null}|null>(null)
  const [telegramBusy,setTelegramBusy]=useState(false)
  const [authMode,setAuthMode]=useState<'signup'|'login'>('signup')
@@ -88,8 +88,8 @@ function App() {
  const nav=[{id:'tracker' as Tab,label:'Хотелки',icon:Heart},{id:'catalog' as Tab,label:'Каталог',icon:Package},{id:'identify' as Tab,label:'Определить',icon:ScanFace},{id:'city' as Tab,label:'Передача',icon:MapPin}]
  const changeTab=(t:Tab)=>{window.history.replaceState({...window.history.state,scrollY:window.scrollY},'');window.history.pushState({scrollY:0},'',tabPaths[t]);setTab(t);setAccountOpen(false);setQuery('');setMobileMenu(false);window.scrollTo({top:0,behavior:'auto'})}
  const openAccount=()=>{window.history.replaceState({...window.history.state,scrollY:window.scrollY},'');window.history.pushState({scrollY:0},'','/account');setAccountOpen(true)}
- const closeAccount=()=>{if(window.location.pathname.replace(/\\/+$/,'')==='/account')window.history.back();else setAccountOpen(false)}
- useEffect(()=>{const onPopState=()=>{const path=window.location.pathname;setTab(tabFromPath(path));setAccountOpen(path.replace(/\\/+$/,'')==='/account');setMobileMenu(false);const y=Number(window.history.state?.scrollY??0);requestAnimationFrame(()=>window.scrollTo({top:y,behavior:'auto'}))};window.history.scrollRestoration='auto';window.addEventListener('popstate',onPopState);return()=>window.removeEventListener('popstate',onPopState)},[])
+ const closeAccount=()=>{if(window.location.pathname.replace(/\/+$/,'')==='/account')window.history.back();else setAccountOpen(false)}
+ useEffect(()=>{const onPopState=()=>{const path=window.location.pathname;setTab(tabFromPath(path));setAccountOpen(path.replace(/\/+$/,'')==='/account');setMobileMenu(false);const y=Number(window.history.state?.scrollY??0);requestAnimationFrame(()=>window.scrollTo({top:y,behavior:'auto'}))};window.history.scrollRestoration='auto';window.addEventListener('popstate',onPopState);return()=>window.removeEventListener('popstate',onPopState)},[])
  return <div className="app-shell">
    <header className="topbar"><nav className="header-nav-left"><button className={tab==='tracker'?'header-text-link active':'header-text-link'} onClick={()=>changeTab('tracker')}>Хотелки</button><button className={tab==='catalog'?'header-text-link active':'header-text-link'} onClick={()=>changeTab('catalog')}>Каталог</button><button className={tab==='identify'?'header-text-link active':'header-text-link'} onClick={()=>changeTab('identify')}>Определить</button><button className={tab==='city'||tab==='world'?'header-text-link active':'header-text-link'} onClick={()=>changeTab('city')}>Передача</button></nav><button className="brand brand-centered" onClick={()=>changeTab('home')}><b>Кукольный маньяк</b><small>АРХИВ КОЛЛЕКЦИОНЕРА</small></button><div className="header-right"><button className="header-icon" aria-label="Поиск" onClick={()=>{changeTab('catalog');setToast('Введи название куклы в строку поиска')}}><Search size={19}/></button><button className="header-icon" aria-label={user?"Мой аккаунт":"Войти в аккаунт"} title={user?"Мой аккаунт":"Войти в аккаунт"} onClick={()=>{if(user)openAccount();else{setAuthMode('login');setAuthError('');setAuthOpen(true)}}}><UserRound size={19}/></button><button className="mobile-toggle" onClick={()=>setMobileMenu(!mobileMenu)}><Menu/></button></div></header>
   {mobileMenu&&<div className="mobile-nav">{nav.map(n=><button key={n.id} onClick={()=>changeTab(n.id)}><n.icon size={17}/>{n.label}</button>)}</div>}
