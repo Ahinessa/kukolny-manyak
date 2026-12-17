@@ -548,3 +548,66 @@ html{scroll-behavior:smooth}
   background: #f5eae1;
   transform: none;
 }
+
+
+/* December visual polish */
+:root{--doll-accent:#b85d62}
+.brand.brand-centered{
+  min-width:260px!important;
+  min-height:58px!important;
+  padding:10px 24px!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:3px!important;
+  cursor:pointer!important;
+}
+.brand.brand-centered b,.brand.brand-centered small{pointer-events:none}
+.home-hero{background:#fffaf8!important}
+.home-hero h1 em,.home-page h2 em{color:#b85d62!important}
+.primary-btn,.step-card button,.catalog-promo .outline-btn,.catalog-kind-switch button.selected,.catalog-brand-list button.selected{
+  background-color:#b85d62!important;
+  border-color:#b85d62!important;
+}
+.primary-btn:hover,.step-card button:hover{background-color:#a94f55!important;border-color:#a94f55!important}
+.primary-btn svg,.step-card button svg,.text-btn svg,.outline-btn svg{stroke-width:1.55!important}
+.home-actions .primary-btn svg,.home-actions .text-btn svg{width:15px;height:15px}
+.step-number{font-size:12px!important;font-weight:500!important;letter-spacing:.08em!important}
+.step-card button{font-size:12px!important;font-weight:500!important;padding:11px 17px!important}
+.wishlist-promo h2{color:#382d29!important}
+.wishlist-promo h2 em{color:#b85d62!important}
+.telegram-promo .primary-btn{background:#b85d62!important;border-color:#b85d62!important}
+.catalog-promo .outline-btn{color:#fff!important}
+.wish-card.priority-card{transition:background-color .2s,border-color .2s}
+.wish-card.priority-card.hot{background:#fbf1ef!important;border-color:#efd8d4!important}
+.wish-card.priority-card.soon{background:#fbf8ed!important;border-color:#eee5c9!important}
+.wish-card.priority-card.later{background:#f2f7ef!important;border-color:#dce8d5!important}
+.wish-card.priority-card .wish-content{background:transparent!important}
+.wish-card.priority-card .wish-actions select{
+  font-family:'DM Mono',monospace!important;
+  font-size:11px!important;
+  font-weight:600!important;
+  letter-spacing:.01em!important;
+}
+.wish-card .wish-photo .priority{display:none!important}
+.wishlist-grid .wish-card{background:#fff!important}
+.wishlist-grid .wish-card.priority-card.hot{background:#fbf1ef!important}
+.wishlist-grid .wish-card.priority-card.soon{background:#fbf8ed!important}
+.wishlist-grid .wish-card.priority-card.later{background:#f2f7ef!important}
+.page-heading .intro{max-width:680px}
+.page-heading h1,.section-label,.request-card h3,.helper-main b{font-family:'Playfair Display',serif!important}
+.section-label{font-size:14px!important;letter-spacing:.01em!important}
+.section-label .muted{font:11px 'DM Mono',monospace!important;font-weight:500!important}
+.identify-coming{width:100%!important;max-width:none!important}
+.identify-coming h2{font-family:'Playfair Display',serif!important}
+.identify-coming p{max-width:100%!important}
+.identify-icon{margin-bottom:22px!important}
+.identify-coming .form-hint,.identify-coming button{display:none!important}
+.identify-coming p{margin-top:12px!important}
+.app-shell,.app-shell button,.app-shell input,.app-shell select,.app-shell textarea{
+  font-family:'DM Sans',sans-serif;
+}
+.app-shell p,.app-shell button,.app-shell input,.app-shell select,.app-shell .intro{
+  font-weight:500;
+}
