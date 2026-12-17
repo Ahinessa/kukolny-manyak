@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Search, Heart, Package, Globe2, MapPin, Plus, X, Check, SlidersHorizontal, ChevronDown, Menu, ShieldCheck, Star, ArrowRight, ShoppingBag, UserRound, Clock3, Send, Bookmark, Trash2, ScanFace, Pencil } from 'lucide-react'
+import { Search, Heart, Package, Globe2, MapPin, Plus, X, Check, SlidersHorizontal, ChevronDown, Menu, ShieldCheck, Star, ArrowRight, ArrowUpRight, ShoppingBag, UserRound, Clock3, Send, Bookmark, Trash2, ScanFace, Pencil } from 'lucide-react'
 import { dolls, demoRequests, helpers, intlHelpers } from './data'
 import type { Doll, WishlistItem, Priority, Platform, CityRequest } from './types'
 import type { User } from '@supabase/supabase-js'
