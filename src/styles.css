@@ -499,3 +499,52 @@ html{scroll-behavior:smooth}
 .telegram-status.connected{color:#557c55}
 .account-panel .outline-btn{width:100%;justify-content:center}
 .account-panel .text-btn{align-self:center}
+
+/* Account modal: consistent type scale and full-width actions */
+.account-panel .account-email b {
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+.account-telegram {
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 5px;
+}
+.account-field-label {
+  color: #9c9286;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: .35px;
+  line-height: 1.4;
+}
+.account-field-value {
+  color: #39332e;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.45;
+}
+.account-panel .account-action {
+  width: 100%;
+  min-height: 42px;
+  justify-content: center;
+  align-items: center;
+  border-radius: 999px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+  padding: 11px 18px;
+  margin: 0;
+}
+.account-panel .account-logout {
+  background: #faf5ed;
+  border: 1px solid #decfc2;
+  color: #ae584f;
+  box-shadow: none;
+}
+.account-panel .account-logout:hover {
+  background: #f5eae1;
+  transform: none;
+}
