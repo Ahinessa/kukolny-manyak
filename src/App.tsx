@@ -9,7 +9,7 @@ type Tab = 'home' | 'tracker' | 'catalog' | 'identify' | 'city' | 'world'
 const priorityLabels: Record<Priority,string> = {hot:'Хочу, не могу',soon:'Очень хочется',later:'Когда-нибудь'}
 const platformLabels: Record<Platform,string> = {ru:'Россия',world:'Зарубеж',any:'Везде'}
 const initial: WishlistItem[] = []
-type WishlistRow = { id:string; image_url:string|null; doll_name:string; character_name:string|null; brand:string|null; collection_name:string|null; release_year:number|null; desired_condition:string; priority:string; target_price:number|null; search_platform:string; note:string|null; purchased:boolean; created_at:string }
+type WishlistRow = { id:string; image_url:string|null; doll_name:string; character_name:string|null; brand:string|null; collection_name:string|null; release_year:number|null; desired_condition:string; priority:string; max_price:number|null; search_platform:string; note:string|null; purchased:boolean; created_at:string }
 const conditionToDb: Record<string,string> = {'В коробке, не вскрытая — первый владелец':'sealed_new','В коробке, была у коллекционера':'boxed_collector','Без коробки, коллекционное хранение':'loose_collector_kept','Неважно':'any','Без коробки, играли':'loose_played','На реставрацию':'restoration','Nude — без одежды':'nude'}
 const conditionFromDb: Record<string,string> = Object.fromEntries(Object.entries(conditionToDb).map(([k,v])=>[v,k]))
 function App() {
@@ -44,7 +44,7 @@ function App() {
    const items:WishlistItem[]=rows.map(row=>{
     const match=dolls.find(d=>d.name===row.doll_name&&d.brand===row.brand)
     const base:Doll=match??{id:row.id,name:row.doll_name,brand:row.brand??'Другое',year:row.release_year??0,era:'',series:row.collection_name??'',character:row.character_name??'',image:''}
-    return {...base,id:row.id,image:row.image_url??base.image,condition:conditionFromDb[row.desired_condition]??'Неважно',priority:(row.priority==='want'?'hot':row.priority==='really_want'?'soon':'later') as Priority,targetPrice:row.target_price===null?'':String(row.target_price),platform:(row.search_platform==='russia'?'ru':row.search_platform==='international'?'world':'any') as Platform,note:row.note??'',purchased:row.purchased,createdAt:new Date(row.created_at).getTime()}
+    return {...base,id:row.id,image:row.image_url??base.image,condition:conditionFromDb[row.desired_condition]??'Неважно',priority:(row.priority==='want'?'hot':row.priority==='really_want'?'soon':'later') as Priority,targetPrice:row.max_price===null?'':String(row.max_price),platform:(row.search_platform==='russia'?'ru':row.search_platform==='international'?'world':'any') as Platform,note:row.note??'',purchased:row.purchased,createdAt:new Date(row.created_at).getTime()}
    })
    setWishlist(items)
   }
@@ -56,7 +56,7 @@ function App() {
   if(!supabase||!user){setAuthOpen(true);return}
   const priorityDb=p==='hot'?'want':p==='soon'?'really_want':'someday'
   const platformDb=platform==='ru'?'russia':platform==='world'?'international':'any'
-  const {data,error}=await supabase.from('wishlist_items').insert({user_id:user.id,image_url:d.image||null,doll_name:d.name,character_name:d.character||null,brand:d.brand==='Не определён'?null:d.brand,collection_name:d.series||null,release_year:d.year||null,desired_condition:conditionToDb[d.condition??'Неважно']??'any',priority:priorityDb,target_price:price?Number(price):null,search_platform:platformDb,note:note||null}).select('*').single()
+  const {data,error}=await supabase.from('wishlist_items').insert({user_id:user.id,image_url:d.image||null,doll_name:d.name,character_name:d.character||null,brand:d.brand==='Не определён'?null:d.brand,collection_name:d.series||null,release_year:d.year||null,desired_condition:conditionToDb[d.condition??'Неважно']??'any',priority:priorityDb,max_price:price?Number(price):null,search_platform:platformDb,note:note||null}).select('*').single()
   if(error){setToast('Не удалось сохранить: '+error.message);return}
   const row=data as WishlistRow;setWishlist(v=>[{...d,id:row.id,priority:p,targetPrice:price,platform,note,purchased:false,createdAt:Date.now()},...v]);setToast('Добавлено в твои хотелки');setModal(null)
  }
@@ -68,7 +68,7 @@ function App() {
    image_url:d.image||null,doll_name:d.name,character_name:d.character||null,
    brand:d.brand==='Не определён'?null:d.brand,collection_name:d.series||null,
    release_year:d.year||null,desired_condition:conditionToDb[d.condition??'Неважно']??'any',
-   priority:priorityDb,target_price:price?Number(price):null,search_platform:platformDb,note:note||null
+   priority:priorityDb,max_price:price?Number(price):null,search_platform:platformDb,note:note||null
   }
   const {error}=await supabase.from('wishlist_items').update(patch).eq('id',id)
   if(error){setToast('Не удалось обновить хотелку: '+error.message);return}
@@ -190,7 +190,7 @@ function FormContent({mode,doll,wish,onAdd,onUpdate,onSubmit}:{mode:'add'|'edit'
  <label>Персонаж<input value={character} onChange={e=>setCharacter(e.target.value)} placeholder="Например, Yasmin"/></label><label>Коллекция / серия<input value={series} onChange={e=>setSeries(e.target.value)} placeholder="Например, Formal Funk"/></label>
  <div className="form-row"><label>Год выпуска<input value={year} onChange={e=>setYear(e.target.value)} placeholder="2004"/></label><label>Состояние<select value={condition} onChange={e=>setCondition(e.target.value)}><option>В коробке, не вскрытая — первый владелец</option><option>В коробке, была у коллекционера</option><option>Без коробки, коллекционное хранение</option><option>Неважно</option><option>Без коробки, играли</option><option>На реставрацию</option><option>Nude — без одежды</option></select></label></div>
  <label>Насколько сильно хочется<select value={priority} onChange={e=>setPriority(e.target.value as Priority)}>{(Object.keys(priorityLabels) as Priority[]).map(p=><option value={p} key={p}>{priorityLabels[p]}</option>)}</select></label>
- <div className="form-row"><label>Целевая цена, ₽<input value={price} onChange={e=>setPrice(e.target.value)} placeholder="5000"/></label><label>Где искать<select value={platform} onChange={e=>setPlatform(e.target.value as Platform)}>{(Object.keys(platformLabels) as Platform[]).map(p=><option value={p} key={p}>{platformLabels[p]}</option>)}</select></label></div>
+ <div className="form-row"><label>Максимальная цена, ₽<input value={price} onChange={e=>setPrice(e.target.value)} placeholder="5000"/></label><label>Где искать<select value={platform} onChange={e=>setPlatform(e.target.value as Platform)}>{(Object.keys(platformLabels) as Platform[]).map(p=><option value={p} key={p}>{platformLabels[p]}</option>)}</select></label></div>
  <label>Заметка<textarea value={note} onChange={e=>setNote(e.target.value)} placeholder="Комплектность, важные детали..."/></label><button className="primary-btn modal-submit">{mode==='edit'?<Check size={16}/>:<Plus size={16}/>} {mode==='edit'?'Сохранить изменения':'Сохранить в хотелки'}</button></form>
  return <form className="form-body" onSubmit={submit}><label>{mode==='city'?'Что нужно найти или выкупить?':'Что нужно выкупить за рубежом?'}<input required value={name} onChange={e=>setName(e.target.value)} placeholder="Название куклы или серии"/></label>{mode==='city'?<div className="form-row"><label>Город<select value={city} onChange={e=>setCity(e.target.value)}><option value="">Выбери город</option>{['Москва','Санкт-Петербург','Казань','Екатеринбург','Новосибирск','Другой'].map(x=><option key={x}>{x}</option>)}</select></label><label>Бюджет<input value={budget} onChange={e=>setBudget(e.target.value)} placeholder="до 5000 ₽"/></label></div>:<div className="form-row"><label>Регион<select value={region} onChange={e=>setRegion(e.target.value)}>{['Европа','США','Япония','Китай','Другое'].map(x=><option key={x}>{x}</option>)}</select></label><label>Ссылка на лот<input value={url} onChange={e=>setUrl(e.target.value)} placeholder="https://..."/></label></div>}<label>Подробности<textarea value={description} onChange={e=>setDescription(e.target.value)} placeholder="Состояние, комплектность, ссылка, пожелания..."/></label><label>Контакт для связи<input placeholder="Telegram или никнейм"/></label><button className="primary-btn modal-submit"><Send size={16}/> Опубликовать заявку</button><p className="form-hint">Сейчас форма работает в демо-режиме: данные не публикуются публично.</p></form>
 }
