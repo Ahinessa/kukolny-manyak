@@ -251,29 +251,29 @@ html{scroll-behavior:smooth}
 @keyframes extractionSpin{to{transform:rotate(360deg)}}
 
 
-/* Wishlist cards: consistent card height and anchored footer */
+/* Wishlist cards: keep the original compact proportions and align the lower controls */
 .wishlist-grid{align-items:stretch}
 .wish-card{
  display:flex!important;
  flex-direction:column!important;
- height:420px!important;
- min-height:420px!important;
+ height:355px!important;
+ min-height:355px!important;
 }
 .wish-photo{
- height:165px!important;
- min-height:165px!important;
- flex:0 0 165px!important;
+ height:148px!important;
+ min-height:148px!important;
+ flex:0 0 148px!important;
 }
 .wish-content{
  display:flex!important;
  flex:1 1 auto!important;
  flex-direction:column!important;
  min-height:0!important;
- padding:13px 14px 14px!important;
+ padding:11px 14px 12px!important;
 }
 .wish-brand{
  display:block!important;
- min-height:17px!important;
+ min-height:15px!important;
  margin:0 0 4px!important;
  color:#96776e!important;
  font:10px/1.4 'DM Sans',sans-serif!important;
@@ -284,54 +284,54 @@ html{scroll-behavior:smooth}
 }
 .wish-content h3{
  display:-webkit-box!important;
- height:45px!important;
- min-height:45px!important;
- max-height:45px!important;
+ height:46px!important;
+ min-height:46px!important;
+ max-height:46px!important;
  overflow:hidden!important;
  -webkit-box-orient:vertical!important;
  -webkit-line-clamp:2!important;
  font:600 19px/1.18 'Playfair Display',serif!important;
- margin:0 0 5px!important;
+ margin:0 0 6px!important;
 }
 .wish-series{display:none!important}
 .wish-details{
  display:flex!important;
- flex:0 0 34px!important;
- height:34px!important;
- min-height:34px!important;
+ flex:0 0 31px!important;
+ height:31px!important;
+ min-height:31px!important;
  align-items:center!important;
- margin: auto 0 0!important;
- padding:7px 0 0!important;
+ margin:8px 0 0!important;
+ padding:6px 0 0!important;
  box-sizing:border-box!important;
  border-top:1px solid #eee8df!important;
 }
 .wish-note{
  display:-webkit-box!important;
- flex:0 0 34px!important;
- height:34px!important;
- min-height:34px!important;
- max-height:34px!important;
+ flex:0 0 24px!important;
+ height:24px!important;
+ min-height:24px!important;
+ max-height:24px!important;
  overflow:hidden!important;
  -webkit-box-orient:vertical!important;
- -webkit-line-clamp:2!important;
+ -webkit-line-clamp:1!important;
  box-sizing:border-box!important;
- margin:7px 0 0!important;
- padding:5px 7px!important;
+ margin:6px 0 0!important;
+ padding:3px 7px!important;
  line-height:1.35!important;
 }
 .wish-note-empty{visibility:hidden!important;background:transparent!important}
 .wish-actions{
  display:flex!important;
- flex:0 0 37px!important;
- min-height:37px!important;
- height:37px!important;
+ flex:0 0 36px!important;
+ min-height:36px!important;
+ height:36px!important;
  align-items:stretch!important;
  gap:7px!important;
- margin:8px 0 0!important;
+ margin: auto 0 0!important;
 }
 .wish-actions select,.wish-actions .bought-btn{
- height:37px!important;
- min-height:37px!important;
+ height:36px!important;
+ min-height:36px!important;
  box-sizing:border-box!important;
 }
 .wish-actions select{flex:1 1 0!important;min-width:0!important}
@@ -366,13 +366,13 @@ html{scroll-behavior:smooth}
 .wish-photo-tools button:hover{background:#fff!important;transform:translateY(-1px)}
 .wish-photo-tools .delete-btn{right:auto!important;top:auto!important}
 
-/* Keep title, divider, note and controls aligned on smaller screens too */
 @media(max-width:650px){
- .wish-card{height:395px!important;min-height:395px!important}
+ .wish-card{height:345px!important;min-height:345px!important}
  .wish-photo{height:135px!important;min-height:135px!important;flex-basis:135px!important}
- .wish-content{padding:11px 10px 12px!important}
- .wish-content h3{font-size:16px!important;height:40px!important;min-height:40px!important;max-height:40px!important}
+ .wish-content{padding:10px 10px 11px!important}
+ .wish-content h3{font-size:16px!important;height:42px!important;min-height:42px!important;max-height:42px!important}
  .wish-brand{font-size:8px!important}
+ .wish-details{margin-top:7px!important}
  .wish-actions{flex-direction:row!important;gap:5px!important}
  .wish-actions select{font-size:8px!important;padding:7px 22px 7px 9px!important;background-position:right 7px center!important}
  .wish-actions .bought-btn{font-size:8px!important;padding:0 8px!important}
