@@ -180,11 +180,11 @@ function WishCard({doll,onPriority,onBought,onDelete,onEdit}:{doll:WishlistItem;
    </div>
   </div>
   <div className="wish-content">
-   <div className="wish-brand">{[doll.brand,doll.year||null,doll.series||null].filter(Boolean).join(' · ')}</div>
+   <div className={'wish-brand'+(doll.wishType==='special'?' special-wish-kicker':'')}>{doll.wishType==='special'?'Авито хотелка':[doll.brand,doll.year||null,doll.series||null].filter(Boolean).join(' · ')}</div>
    <h3 title={doll.name}>{displayName}</h3>
    <div className="wish-title-divider"/>
    <div className="wish-details"><span><MapPin size={13}/>{platformLabels[doll.platform]}</span><span><Bookmark size={13}/>{doll.targetPrice?doll.targetPrice+' ₽':'Цена не задана'}</span></div>
-   <p className={'wish-note'+(doll.note?'':' wish-note-empty')}>{doll.note?'«'+doll.note+'»':''}</p>
+   <p className={'wish-note'+(doll.note?'':' wish-note-empty')}>{doll.note?'«'+doll.note+'»':''}</p>{doll.wishType==='special'&&doll.deliveryNote&&<p className="special-delivery-note">{doll.deliveryNote}</p>}{doll.wishType==='special'&&doll.listingUrl&&<a className="special-listing-link" href={doll.listingUrl} target="_blank" rel="noreferrer">Открыть объявление <ArrowRight size={13}/></a>}
    <div className="wish-actions">
     <select value={doll.priority} onChange={e=>onPriority(e.target.value as Priority)} aria-label="Приоритет">{(Object.keys(priorityLabels) as Priority[]).map(p=><option value={p} key={p}>{priorityLabels[p]}</option>)}</select>
     <button className="bought-btn" onClick={onBought}><Check size={14}/> Куплено</button>
