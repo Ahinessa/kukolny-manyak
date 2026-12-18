@@ -855,3 +855,15 @@ html{scroll-behavior:smooth}
 .identify-dropzone{height:150px!important;min-height:150px!important;max-height:150px!important}
 .identify-dropzone.has-photo{height:220px!important;max-height:220px!important}
 @media(max-width:760px){.identify-heading{align-items:flex-start!important;flex-direction:column!important;gap:14px!important}.identify-header-action{align-self:flex-start!important}.identify-empty-state{justify-content:flex-start!important;text-align:left!important}}
+
+
+/* Staged doll identification results */
+.identify-status-label{margin:6px 0 0;color:#8a6b62;font-size:13px;letter-spacing:.02em}
+.identify-analysis-block{margin:18px 0;padding:14px 16px;border:1px solid rgba(105,76,65,.16);border-radius:16px;background:rgba(255,255,255,.42)}
+.identify-analysis-block>b{display:block;margin-bottom:10px;font-size:13px;font-weight:650;color:#62483f}
+.identify-tags{display:flex;flex-wrap:wrap;gap:7px}
+.identify-tags span{display:inline-flex;align-items:center;padding:6px 10px;border-radius:999px;background:#f1e7df;color:#62483f;font-size:12px;line-height:1.35}
+.identify-analysis-block ul,.identify-search-details ul{margin:8px 0 0;padding-left:20px;color:#6f5b53;font-size:13px;line-height:1.65}
+.identify-search-details{margin:16px 0;padding:12px 15px;border:1px solid rgba(105,76,65,.16);border-radius:14px;color:#62483f;font-size:13px}
+.identify-search-details summary{cursor:pointer;font-weight:600}
+.identify-sources a{display:flex;align-items:center;gap:8px;margin-top:8px;color:#8c4b52;font-size:13px;text-decoration:none}
