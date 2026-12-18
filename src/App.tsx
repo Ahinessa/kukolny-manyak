@@ -85,7 +85,7 @@ function App() {
    image_url:d.image||null,doll_name:d.name,character_name:d.character||null,
    brand:d.brand==='Не определён'?null:d.brand,collection_name:d.series||null,
    release_year:d.year||null,desired_condition:conditionToDb[d.condition??'Неважно']??'any',
-   priority:priorityDb,max_price:price?Number(price):null,search_platform:platformDb,note:note||null,listing_url:d.listingUrl??null,wishlist_type:d.wishType??'series',is_wak:d.isWak??false,delivery_available:d.deliveryAvailable??null,delivery_note:d.deliveryNote??null
+   priority:priorityDb,max_price:d.wishType==='special'?null:(price?Number(price):null),listing_price:d.wishType==='special'&&d.listingPrice?Number(d.listingPrice):null,search_platform:platformDb,note:note||null,listing_url:d.listingUrl??null,wishlist_type:d.wishType??'series',is_wak:d.isWak??false,delivery_available:d.deliveryAvailable??null,delivery_note:d.deliveryNote??null
   }
   const {error}=await supabase.from('wishlist_items').update(patch).eq('id',id)
   if(error){setToast('Не удалось обновить хотелку: '+error.message);return}
@@ -181,7 +181,7 @@ function WishCard({doll,onPriority,onBought,onDelete,onEdit}:{doll:WishlistItem;
   </div>
   <div className="wish-content">
    <div className={'wish-brand'+(doll.wishType==='special'?' special-wish-kicker':'')}>{doll.wishType==='special'?'Авито хотелка':[doll.brand,doll.year||null,doll.series||null].filter(Boolean).join(' · ')}</div>
-   <h3 title={doll.name}>{displayName}</h3>
+   <h3 title={doll.name}>{displayName}</h3>{doll.wishType==='special'&&<div className="special-wish-flags">{doll.isWak&&<span className="wak-badge">WAK</span>}{doll.deliveryAvailable===true&&<span>Есть доставка</span>}{doll.deliveryAvailable===false&&<span>Самовывоз</span>}</div>}
    <div className="wish-title-divider"/>
    <div className="wish-details"><span><MapPin size={13}/>{platformLabels[doll.platform]}</span><span><Bookmark size={13}/>{doll.wishType==='special'?(doll.listingPrice?doll.listingPrice+' ₽':'Цена не указана'):(doll.targetPrice?doll.targetPrice+' ₽':'Цена не задана')}</span></div>
    <p className={'wish-note'+(doll.note?'':' wish-note-empty')}>{doll.note?'«'+doll.note+'»':''}</p>{doll.wishType==='special'&&doll.deliveryNote&&<p className="special-delivery-note">{doll.deliveryNote}</p>}{doll.wishType==='special'&&doll.listingUrl&&<a className="special-listing-link" href={doll.listingUrl} target="_blank" rel="noreferrer">Открыть объявление <ArrowRight size={13}/></a>}
