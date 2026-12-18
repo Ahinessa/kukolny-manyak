@@ -6,6 +6,7 @@ export type Doll = {
 }
 export type WishlistItem = Doll & {
   priority: Priority; targetPrice: string; platform: Platform; note: string; purchased: boolean; createdAt: number; listingUrl?: string; condition?: string
+  wishType?: 'series' | 'special'; isWak?: boolean; deliveryAvailable?: boolean | null; deliveryNote?: string
 }
 export type CityRequest = {
   id: string; title: string; description: string; city: string; budget: string
