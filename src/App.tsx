@@ -180,11 +180,11 @@ function WishCard({doll,onPriority,onBought,onDelete,onEdit}:{doll:WishlistItem;
    </div>
   </div>
   <div className="wish-content">
-   <div className={'wish-brand'+(doll.wishType==='special'?' special-wish-kicker':'')}>{doll.wishType==='special'?'Авито хотелка':[doll.brand,doll.year||null,doll.series||null].filter(Boolean).join(' · ')}</div>
-   <h3 title={doll.name}>{displayName}</h3>{doll.wishType==='special'&&<div className="special-wish-flags">{doll.isWak&&<span className="wak-badge">WAK</span>}{doll.deliveryAvailable===true&&<span>Есть доставка</span>}{doll.deliveryAvailable===false&&<span>Самовывоз</span>}</div>}
+   <div className={'wish-brand'+(doll.wishType==='special'?' special-wish-kicker':'')}>{doll.wishType==='special'?'Особенная хотелка':[doll.brand,doll.year||null,doll.series||null].filter(Boolean).join(' · ')}</div>
+   <h3 title={doll.name}>{displayName}</h3>
    <div className="wish-title-divider"/>
    <div className="wish-details"><span><MapPin size={13}/>{platformLabels[doll.platform]}</span><span><Bookmark size={13}/>{doll.wishType==='special'?(doll.listingPrice?doll.listingPrice+' ₽':'Цена не указана'):(doll.targetPrice?doll.targetPrice+' ₽':'Цена не задана')}</span></div>
-   <p className={'wish-note'+(doll.note?'':' wish-note-empty')}>{doll.note?'«'+doll.note+'»':''}</p>{doll.wishType==='special'&&doll.deliveryNote&&<p className="special-delivery-note">{doll.deliveryNote}</p>}{doll.wishType==='special'&&doll.listingUrl&&<a className="special-listing-link" href={doll.listingUrl} target="_blank" rel="noreferrer">Открыть объявление <ArrowRight size={13}/></a>}
+   <p className={'wish-note'+(doll.note?'':' wish-note-empty')}>{doll.note?'«'+doll.note+'»':''}</p>{doll.wishType==='special'&&doll.listingUrl&&<a className="special-listing-link" href={doll.listingUrl} target="_blank" rel="noreferrer">Открыть объявление <ArrowRight size={13}/></a>}
    <div className="wish-actions">
     <select value={doll.priority} onChange={e=>onPriority(e.target.value as Priority)} aria-label="Приоритет">{(Object.keys(priorityLabels) as Priority[]).map(p=><option value={p} key={p}>{priorityLabels[p]}</option>)}</select>
     <button className="bought-btn" onClick={onBought}><Check size={14}/> Куплено</button>
@@ -205,17 +205,11 @@ function FormContent({mode,doll,wish,onAdd,onUpdate,onSubmit}:{mode:'add'|'edit'
  if(mode==='add'||mode==='edit')return <form className="form-body" onSubmit={submit}>
  {mode==='add'&&<div className="wish-type-switch"><span>Тип хотелки</span><div><button type="button" className={wishType==='series'?'selected':''} onClick={()=>setWishType('series')}>Серийная кукла</button><button type="button" className={wishType==='special'?'selected':''} onClick={()=>setWishType('special')}>Особенная кукла</button></div></div>}
  {wishType==='special'?<>
-  <p className="form-hint special-wish-intro">Сохрани конкретную находку с Авито — даже если это кукла в необычном образе, переодетая или пока неизвестного бренда. Такая хотелка ведёт прямо к объявлению.</p>
-  <label>Ссылка на объявление<input type="url" value={url||initialDoll?.listingUrl||''} onChange={e=>setUrl(e.target.value)} placeholder="https://www.avito.ru/..."/></label>
-  <button type="button" className="outline-btn" disabled={!url.trim()||extracting} onClick={()=>void extract()}>{extracting?'Загружаем данные объявления…':'Загрузить данные из объявления'}</button>
-  {extracting&&<div className="form-hint extraction-status" role="status" aria-live="polite"><span className="extraction-spinner" aria-hidden="true"></span><span className="extraction-copy"><span className="extraction-current">{extractionMessages[extractStep]}</span><span>Пробуем получить название, фото, цену и сведения о доставке.</span></span></div>}
-  {extractError&&<p className="form-hint" style={{color:'#b64e4b'}}>{extractError}</p>}{extractNotice&&<p className="form-hint">{extractNotice}</p>}
-  <label>Название из объявления<input required value={name} onChange={e=>setName(e.target.value)} placeholder="Название товара, как у продавца"/></label>
-  {image&&<div className="extracted-image-preview"><img src={image} alt="Фото из объявления"/><span>Фото находки</span></div>}
-  <div className="form-row"><label>Цена в объявлении, ₽<input inputMode="decimal" value={listingPrice} onChange={e=>setListingPrice(e.target.value)} placeholder="Подтянется из объявления"/></label><label>Состояние<select value={condition} onChange={e=>setCondition(e.target.value)}><option>Неважно</option><option>В коробке, не вскрытая — первый владелец</option><option>В коробке, была у коллекционера</option><option>Без коробки, коллекционное хранение</option><option>Без коробки, играли</option><option>На реставрацию</option><option>Nude — без одежды</option></select></label></div>
-  <div className="form-row"><label>Доставка<select value={deliveryAvailable===null?'unknown':deliveryAvailable?'yes':'no'} onChange={e=>setDeliveryAvailable(e.target.value==='unknown'?null:e.target.value==='yes')}><option value="unknown">Не указано</option><option value="yes">Есть доставка</option><option value="no">Только самовывоз / нет доставки</option></select></label><label className="wak-toggle-label"><span>WAK</span><span className="wak-toggle"><input type="checkbox" checked={isWak} onChange={e=>setIsWak(e.target.checked)}/><b>WAK / кастомный образ</b></span></label></div>
-  <label>Заметка о доставке и объявлении<textarea value={deliveryNote} onChange={e=>setDeliveryNote(e.target.value)} placeholder="Например, продавец отправляет СДЭК, самовывоз из…"/></label>
-  <label>Моя заметка<textarea value={note} onChange={e=>setNote(e.target.value)} placeholder="Почему хочу именно эту куклу, что важно проверить…"/></label>
+  <p className="form-hint special-wish-intro">Сохрани конкретную находку — ссылку можно добавить с Авито, ВКонтакте, Instagram или другой площадки. Укажи название так, как оно написано в объявлении или публикации: это именно та кукла, которую ты хочешь найти.</p>
+  <label>Ссылка на объявление или публикацию<input type="url" required value={url||initialDoll?.listingUrl||''} onChange={e=>setUrl(e.target.value)} placeholder="Вставь ссылку на находку"/></label>
+  <label>Название из объявления<input required value={name} onChange={e=>setName(e.target.value)} placeholder="Обязательно укажи название находки"/></label>
+  <label>Цена в объявлении, ₽<input inputMode="decimal" value={listingPrice} onChange={e=>setListingPrice(e.target.value)} placeholder="Укажи цену, если она известна"/></label>
+  <label>Моя заметка<textarea value={note} onChange={e=>setNote(e.target.value)} placeholder="Например: уточнить доставку, состояние, комплектность или сохранить детали продавца…"/></label>
   <label>Приоритет<select value={priority} onChange={e=>setPriority(e.target.value as Priority)}>{(Object.keys(priorityLabels) as Priority[]).map(p=><option value={p} key={p}>{priorityLabels[p]}</option>)}</select></label>
   <button className="primary-btn modal-submit">{mode==='edit'?<Check size={16}/>:<Plus size={16}/>} {mode==='edit'?'Сохранить изменения':'Сохранить особенную куклу'}</button>
  </>:<>
