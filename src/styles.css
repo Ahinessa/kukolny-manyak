@@ -801,3 +801,21 @@ html{scroll-behavior:smooth}
 .identify-result-note{margin:17px 0}
 .identify-result>.primary-btn{width:auto}
 @media(max-width:650px){.identify-result{padding:19px 16px}.identify-result-head h2{font-size:22px}.identify-fields{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.identify-fields>div{padding:11px}.identify-fields b{font-size:13px}.identify-run-row .primary-btn{width:100%}}
+
+
+/* Series-first collector catalog */
+.series-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:18px 0 50px}
+.series-card{min-width:0;overflow:hidden;border:1px solid #eee5dc;border-radius:18px;background:#fffdf9;display:flex;flex-direction:column}
+.series-image{height:165px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#f4eee8;text-decoration:none}
+.series-image img{width:100%;height:100%;object-fit:cover;display:block}
+.series-image-empty{padding:20px;flex-direction:column;gap:9px;text-align:center;color:#9b7770}
+.series-image-empty span{font:9px 'DM Mono',monospace;letter-spacing:1.4px;text-transform:uppercase}
+.series-image-empty b{font:600 22px 'Playfair Display',serif;line-height:1.2;color:#4d3834}
+.series-card-body{padding:16px 17px 18px;display:flex;flex-direction:column;align-items:flex-start;flex:1}
+.series-card-body h3{font:600 20px 'Playfair Display',serif;color:#45342e;margin:6px 0}
+.series-year{font:10px 'DM Mono',monospace;color:#a17a6f}
+.series-card-body p{font-size:11px;line-height:1.7;color:#82766d;margin:11px 0 14px}
+.series-source{margin-top:auto;display:inline-flex;align-items:center;gap:6px;color:#a65f60;text-decoration:none;font-size:10px}
+.series-source:hover{text-decoration:underline}
+@media(max-width:850px){.series-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.series-grid{grid-template-columns:1fr;gap:13px}.series-image{height:145px}.series-card-body{padding:14px 15px}}
