@@ -867,3 +867,21 @@ html{scroll-behavior:smooth}
 .identify-search-details{margin:16px 0;padding:12px 15px;border:1px solid rgba(105,76,65,.16);border-radius:14px;color:#62483f;font-size:13px}
 .identify-search-details summary{cursor:pointer;font-weight:600}
 .identify-sources a{display:flex;align-items:center;gap:8px;margin-top:8px;color:#8c4b52;font-size:13px;text-decoration:none}
+
+
+/* Special one-off doll wishlist */
+.wish-type-switch{display:grid;gap:9px}
+.wish-type-switch>span{font-size:12px;color:#76665e}
+.wish-type-switch>div{display:flex;gap:8px;flex-wrap:wrap}
+.wish-type-switch button{border:1px solid #ddcfc5;background:#fffaf6;color:#715d54;border-radius:999px;padding:10px 15px;font:inherit;font-size:12px;cursor:pointer}
+.wish-type-switch button.selected{background:#ead8d5;border-color:#b86b70;color:#79434a}
+.special-wish-intro{margin:0 0 2px;line-height:1.55}
+.wak-toggle{display:flex;align-items:center;gap:9px;padding:11px 12px;border:1px solid #e2d6ce;border-radius:12px;background:#fffaf7;font-size:12px}
+.wak-toggle input{accent-color:#b85c65;width:16px;height:16px}
+.wish-brand.special-wish-kicker{color:#a2535b;letter-spacing:.12em;font-weight:700}
+.special-wish-flags{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 4px}
+.special-wish-flags span{font-size:10px;border-radius:999px;padding:4px 8px;background:#f1e8e0;color:#72594f}
+.special-wish-flags .wak-badge{background:#eed8db;color:#9a3f52;font-weight:800;letter-spacing:.08em}
+.special-delivery-note{font-size:11px;color:#826f66;margin:6px 0;line-height:1.45}
+.special-listing-link{display:inline-flex;align-items:center;gap:6px;margin:5px 0 9px;color:#a14f5c;text-decoration:none;font-size:12px;font-weight:650}
+.special-listing-link:hover{text-decoration:underline}
