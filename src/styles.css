@@ -839,3 +839,19 @@ html{scroll-behavior:smooth}
 .identify-url-field input:focus{border-color:#b85d62;box-shadow:0 0 0 3px rgba(184,93,98,.1)}
 .identify-run-row{display:none!important}
 @media(max-width:650px){.identify-heading{align-items:flex-start;flex-direction:column}.identify-header-action{width:100%!important}.identify-dropzone{height:150px!important;min-height:150px!important}.identify-dropzone.has-photo{height:220px!important;max-height:220px!important}}
+
+
+/* Identification page: consistent typography and aligned controls */
+.identify-heading{align-items:center!important;gap:28px!important;margin-bottom:20px!important}
+.identify-heading .intro{font-family:inherit!important;font-size:13px!important;line-height:1.55!important;font-weight:400!important;color:#766d66!important;margin-top:10px!important}
+.identify-top-note{font-family:inherit!important;font-size:13px!important;line-height:1.55!important;font-weight:400!important;color:#766d66!important;margin-top:6px!important;max-width:780px!important}
+.identify-header-action{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:9px!important;width:auto!important;min-width:0!important;white-space:nowrap!important;padding:12px 18px!important;line-height:1!important;flex-shrink:0!important}
+.identify-empty-state{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;flex-wrap:wrap!important;gap:9px!important;padding:18px!important;text-align:center!important}
+.identify-empty-copy{font-family:inherit!important;font-size:13px!important;line-height:1.5!important;font-weight:400!important;color:#766d66!important}
+.identify-upload-icon{flex:0 0 38px!important;width:38px!important;height:38px!important}
+.identify-url-field label{font-family:inherit!important;font-size:13px!important;line-height:1.5!important;font-weight:400!important;color:#766d66!important}
+.identify-url-field input{font-family:inherit!important;font-size:13px!important;line-height:1.4!important}
+.identify-upload-actions,.identify-upload-actions button,.identify-upload-actions span{font-family:inherit!important;font-size:12px!important}
+.identify-dropzone{height:150px!important;min-height:150px!important;max-height:150px!important}
+.identify-dropzone.has-photo{height:220px!important;max-height:220px!important}
+@media(max-width:760px){.identify-heading{align-items:flex-start!important;flex-direction:column!important;gap:14px!important}.identify-header-action{align-self:flex-start!important}.identify-empty-state{justify-content:flex-start!important;text-align:left!important}}
